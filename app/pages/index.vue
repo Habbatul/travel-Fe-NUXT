@@ -321,7 +321,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-   <section class="relative min-h-[86vh] w-full overflow-hidden flex items-center justify-center pb-20 pt-30 sm:pt-20 lg:pt-25">
+   <section class="relative min-h-[87vh] w-full overflow-hidden flex items-center justify-center pb-20 pt-30 sm:pt-20 lg:pt-25">
 
         <div class="absolute inset-0 scale-105">
             <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2000"
@@ -336,20 +336,26 @@ onUnmounted(() => {
 
         <div class="relative z-10 w-full text-center px-6 md:px-12">
 
-            <div
-                class="mb-6 inline-flex items-center gap-2 border border-[#C5A059]/40 bg-white/5 px-4 py-1.5 md:px-5 md:py-2 backdrop-blur-md">
-                <span class="text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#ffffff]">
-                    Nafa Rent Car
-                </span>
-            </div>
-
-            <h1
-                class="font-['Cormorant_Garamond'] text-5xl md:text-7xl font-semibold italic leading-tight text-white">
+          <h1 class="font-['Cormorant_Garamond'] text-5xl md:text-7xl font-semibold italic leading-tight text-white">
                 Jelajah Kota<br />
                 <span class="text-[#C5A059]">Lebih Nyaman</span>
             </h1>
 
-            <p class="mt-4 md:mt-6 max-w-xl mx-auto text-sm md:text-base text-white/70 leading-relaxed px-2">
+            <div
+                class="mt-5 md:mt-6 inline-grid grid-cols-[auto_1px_1fr] items-center gap-3 border border-[#C5A059]/50 bg-white/5 px-4 py-2 backdrop-blur-md mx-1">
+
+                <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#C5A059] whitespace-nowrap">
+                    Tersedia di
+                </span>
+
+                <span class="w-px h-4 bg-white/20"></span>
+
+                <span class="text-[10px] md:text-[10.5px] tracking-[0.08em] md:tracking-[0.15em] uppercase text-white">
+                    Magelang • Jogja • Solo • Surabaya • Bali
+                </span>
+            </div>
+
+            <p class="mt-6 md:mt-7 max-w-xl mx-auto text-sm md:text-base text-white/70 leading-relaxed px-2">
                 Pengalaman berkendara premium dengan kenyamanan, fleksibilitas, dan kendaraan terbaik untuk setiap
                 perjalanan.
             </p>

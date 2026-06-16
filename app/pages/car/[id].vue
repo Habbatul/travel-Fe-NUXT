@@ -218,7 +218,7 @@ const sendWhatsApp = () => {
                 {{ car.name }}
             </h1>
             <p class="text-[#9A9483] font-bold text-[11px] md:text-xs tracking-widest uppercase">
-                Cakupan Wilayah: <span class="text-[#1A3C34]">{{ car.area.join(', ') }}</span>
+                Cakupan Wilayah: <span class="text-[#1A3C34]">Magelang • Jogja • Solo • Surabaya • Bali</span>
             </p>
         </div>
 
