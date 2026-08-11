@@ -54,7 +54,7 @@ defineProps({
                         class="w-full max-w-70 sm:w-auto rounded-full bg-[#C5A059] px-8 py-3.5 text-sm font-semibold text-black hover:scale-105 transition">
                         Lihat Mobil
                     </NuxtLink>
-                    <a href="https://wa.me/6281234567890"
+                    <a :href="`https://wa.me/${useRuntimeConfig().public.phoneNumber}?text=Halo%20Nafa%20Rental,%20saya%20ingin%20memesan%20mobil.`"
                         class="w-full max-w-70 sm:w-auto rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-sm text-white backdrop-blur-md hover:bg-white/10 transition">
                         Hubungi Kami
                     </a>
