@@ -10,4 +10,10 @@ export default defineNuxtConfig({
       tailwindcss(),
     ],
   },
+  runtimeConfig: {
+    public: {
+      domain: process.env.DOMAIN,
+      phoneNumber: process.env.WHATSAPP_NUMBER,
+    },
+  },
 })
