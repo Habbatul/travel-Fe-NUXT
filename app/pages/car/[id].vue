@@ -58,6 +58,52 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener('scroll', handleScroll);
 });
+
+
+
+//seo
+useSeoMeta({
+    title: () =>
+        car.value
+            ? `${car.value.name} untuk Wisata | NafaRent`
+            : 'Detail Mobil Rental | NafaRent',
+
+    description: () =>
+        car.value
+            ? `Sewa ${car.value.name} untuk kebutuhan wisata dan perjalanan bersama NafaRent.`
+            : 'Pilihan mobil rental untuk kebutuhan wisata dan perjalanan bersama NafaRent.',
+
+    ogTitle: () =>
+        car.value
+            ? `${car.value.name} untuk Wisata | NafaRent`
+            : 'Detail Mobil Rental | NafaRent',
+
+    ogDescription: () =>
+        car.value
+            ? `Sewa ${car.value.name} untuk kebutuhan wisata dan perjalanan bersama NafaRent.`
+            : 'Pilihan mobil rental untuk kebutuhan wisata dan perjalanan bersama NafaRent.',
+
+    ogType: 'website',
+
+    ogUrl: () =>
+        `https://nafarent.com/car/${carId}`,
+
+    ogImage: () =>
+        car.value?.images?.[0],
+
+    twitterCard: 'summary_large_image'
+});
+
+useHead({
+    link: [
+        {
+            rel: 'canonical',
+            href: `https://nafarent.com/car/${carId}`
+        }
+    ]
+});
+
+
 </script>
 
 <template>

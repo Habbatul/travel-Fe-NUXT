@@ -16,4 +16,12 @@ export default defineNuxtConfig({
       phoneNumber: process.env.WHATSAPP_NUMBER,
     },
   },
+  site: {
+    url: 'https://nafarent.com',
+    name: 'NafaRent'
+  },
+
+  modules: [
+    '@nuxtjs/sitemap'
+  ]
 })

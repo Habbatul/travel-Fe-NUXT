@@ -30,7 +30,7 @@ const sendWhatsApp = () => {
     }
     isCityError.value = false;
 
-    const phoneNumber = useRuntimeConfig().public.whatsappNumber; // Ganti dengan nomor WhatsApp yang sesuai
+    const phoneNumber = useRuntimeConfig().public.whatsappNumber; 
     let message = `Halo, saya ingin memesan unit:\n\nMobil: ${props.carName}\nKota Penjemputan: ${selectedCity.value}\n`;
     if (address.value) {
         message += `Alamat Lengkap: ${address.value}\n`;

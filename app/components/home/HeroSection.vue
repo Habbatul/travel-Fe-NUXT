@@ -1,19 +1,32 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
     data: {
         type: Object,
         default: () => ({})
     },
-    isError: Boolean
-});
+    heroImg: {
+        type: String,
+        default: ''
+    },
+    isError: {
+        type: Boolean,
+        default: false
+    }
+})
+
+const heroImage = computed(() => {
+    return props.heroImg?.trim() || 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2000'
+})
+// console.log('HeroSection.vue - heroImage:', props.heroImg, 'computed heroImage:', heroImage.value)
 </script>
 
 <template>
     <section
         class="relative min-h-[87vh] w-full overflow-hidden flex items-center justify-center pb-20 pt-30 sm:pt-20 lg:pt-25">
         <div class="absolute inset-0 scale-105">
-            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2000"
-                class="h-full w-full object-cover grayscale-[15%] brightness-[0.65]" alt="Mobil Mewah di Jalan" />
+           <img :src="heroImage" class="h-full w-full object-cover grayscale-[15%] brightness-[0.65]" alt="Mobil Mewah di Jalan" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-[#1A3C34]/60 to-[#1A3C34]/80"></div>
         <div

@@ -1,5 +1,6 @@
 <script setup>
-const { data: response, pending, error } = await useFetch(`${useRuntimeConfig().public.domain}/home`, {
+const config = useRuntimeConfig()
+const { data: response, pending, error } = await useFetch(`${config.public.domain}/home`, {
     headers: {
         accept: 'application/json'
     }
@@ -7,6 +8,7 @@ const { data: response, pending, error } = await useFetch(`${useRuntimeConfig().
 
 const pageData = computed(() => response.value?.data || {});
 
+const heroImage = computed(() => { return pageData.value.heroImage1.trim() ? config.public.domain + pageData.value.heroImage1 : ''})
 
 const mappedCars = computed(() => {
     return (pageData.value.carDisplay || []).map(car => ({
@@ -62,20 +64,48 @@ const mappedReviews = computed(() => {
     }));
 });
 
-const fallbackCities = [
-    { name: 'Magelang', desc: 'Kota Sejuta Bunga dengan banyak tempat wisata menarik', img: 'https://images.unsplash.com/photo-1596438459194-f275f413d6ff?q=80&w=800' },
-    { name: 'Muntilan', desc: 'Gerbang utama menuju kemegahan Candi Borobudur', img: 'https://images.unsplash.com/photo-1626244670050-488825c8989c?q=80&w=800' },
-    { name: 'Yogyakarta', desc: 'Kota Budaya yang selalu merindukan untuk dikunjungi', img: 'https://images.unsplash.com/photo-1584810359583-96fc3448beaa?q=80&w=800' },
-    { name: 'Semarang', desc: 'Harmoni sejarah kolonial dan kuliner pesisir Jawa', img: 'https://images.unsplash.com/photo-1627844007810-7212459e9842?q=80&w=800' },
-    { name: 'Solo', desc: 'Pusat tradisi Jawa yang kental dengan keramahan', img: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=800' },
-    { name: 'Bandung', desc: 'Paris van Java yang sejuk dan penuh tren gaya hidup', img: 'https://images.unsplash.com/photo-1596438459194-f275f413d6ff?q=80&w=800' }
-];
+// const fallbackCities = [
+//     { name: 'Magelang', desc: 'Kota Sejuta Bunga dengan banyak tempat wisata menarik', img: 'https://images.unsplash.com/photo-1596438459194-f275f413d6ff?q=80&w=800' },
+//     { name: 'Muntilan', desc: 'Gerbang utama menuju kemegahan Candi Borobudur', img: 'https://images.unsplash.com/photo-1626244670050-488825c8989c?q=80&w=800' },
+//     { name: 'Yogyakarta', desc: 'Kota Budaya yang selalu merindukan untuk dikunjungi', img: 'https://images.unsplash.com/photo-1584810359583-96fc3448beaa?q=80&w=800' },
+//     { name: 'Semarang', desc: 'Harmoni sejarah kolonial dan kuliner pesisir Jawa', img: 'https://images.unsplash.com/photo-1627844007810-7212459e9842?q=80&w=800' },
+//     { name: 'Solo', desc: 'Pusat tradisi Jawa yang kental dengan keramahan', img: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=800' },
+//     { name: 'Bandung', desc: 'Paris van Java yang sejuk dan penuh tren gaya hidup', img: 'https://images.unsplash.com/photo-1596438459194-f275f413d6ff?q=80&w=800' }
+// ];
+
+useSeoMeta({
+    title: 'Rental Mobil Magelang, Jogja, Solo, Surabaya & Bali | NafaRent',
+
+    description:
+        'NafaRent menyediakan layanan rental mobil untuk wisata dan perjalanan di Magelang, Jogja, Solo, Surabaya, dan Bali dengan pilihan mobil yang nyaman dan proses booking yang mudah.',
+
+    ogTitle: 'Rental Mobil Magelang, Jogja, Solo, Surabaya & Bali | NafaRent',
+
+    ogDescription:
+        'Rental mobil untuk wisata dan perjalanan di Magelang, Jogja, Solo, Surabaya, dan Bali bersama NafaRent.',
+
+    ogType: 'website',
+
+    ogUrl: 'https://nafarent.com/',
+
+    twitterCard: 'summary_large_image'
+});
+
+useHead({
+    link: [
+        {
+            rel: 'canonical',
+            href: 'https://nafarent.com/'
+        }
+    ]
+});
+
 </script>
 
 <template>
     <main class="bg-[#F9F7F2] overflow-x-hidden min-h-screen">
 
-        <HomeHeroSection :data="pageData.heroSection" :is-error="!!error" />
+        <HomeHeroSection :data="pageData.heroSection" :heroImg="heroImage" :is-error="!!error" />
 
         <HomeCarSection :cars="mappedCars" :sectionData="pageData.section2" :is-error="!!error" />
 

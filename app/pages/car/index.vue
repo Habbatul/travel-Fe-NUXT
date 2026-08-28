@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, computed, onMounted, onUnmounted } from "vue";
 
 const cars = ref([]);
 const loading = ref(true);
@@ -8,10 +8,30 @@ const searchBarRef = ref(null);
 const showFloatingFilter = ref(false);
 let observer = null;
 
+const config = useRuntimeConfig();
+const domain = config.public.domain;
+
+const { data: response, pending, error } = await useFetch(`${domain}/home`, {
+    headers: {
+        accept: "application/json"
+    }
+});
+
+const pageData = computed(() => response.value?.data || {});
+
+const heroImage2 = computed(() => {
+    const image = pageData.value.heroImage2;
+
+    return typeof image === "string" && image.trim()
+        ? `${domain}${image.trim()}`
+        : "";
+});
+
 const fetchCars = async (seatFilter = "") => {
     loading.value = true;
+
     try {
-        const targetUrl = new URL(useRuntimeConfig().public.domain + "cars");
+        const targetUrl = new URL(`${domain}/cars`);
 
         if (seatFilter) {
             targetUrl.searchParams.append("seat_filter", seatFilter);
@@ -20,20 +40,24 @@ const fetchCars = async (seatFilter = "") => {
         console.log("Mencoba fetch ke URL:", targetUrl.toString());
 
         const res = await fetch(targetUrl.toString(), {
-            headers: { accept: "application/json" },
+            headers: {
+                accept: "application/json"
+            },
             cache: "no-store"
         });
 
         const result = await res.json();
+
         console.log("Hasil respon API:", result);
 
-        if (result.data && result.data.data) {
+        if (result.data?.data) {
             cars.value = result.data.data;
         } else {
             cars.value = [];
         }
-    } catch (error) {
-        console.error("Gagal mengambil data mobil:", error);
+    } catch (err) {
+        console.error("Gagal mengambil data mobil:", err);
+        cars.value = [];
     } finally {
         loading.value = false;
     }
@@ -47,24 +71,62 @@ const handleApplyFilter = (filterValue) => {
 onMounted(() => {
     fetchCars();
 
-    observer = new IntersectionObserver((entries) => {
-        showFloatingFilter.value = !entries[0].isIntersecting;
-    }, {
-        threshold: 0,
-        rootMargin: "-250px 0px 0px 0px"
-    });
+    observer = new IntersectionObserver(
+        (entries) => {
+            showFloatingFilter.value = !entries[0].isIntersecting;
+        },
+        {
+            threshold: 0,
+            rootMargin: "-250px 0px 0px 0px"
+        }
+    );
 
-    if (searchBarRef.value) observer.observe(searchBarRef.value);
+    if (searchBarRef.value) {
+        observer.observe(searchBarRef.value);
+    }
 });
 
 onUnmounted(() => {
-    if (observer && searchBarRef.value) observer.unobserve(searchBarRef.value);
+    if (observer) {
+        observer.disconnect();
+        observer = null;
+    }
 });
+
+
+//seo
+useSeoMeta({
+    title: 'Pilihan Mobil Rental untuk Wisata | NafaRent',
+
+    description:
+        'Temukan pilihan mobil rental NafaRent untuk kebutuhan wisata dan perjalanan dengan armada yang nyaman dan siap digunakan.',
+
+    ogTitle: 'Pilihan Mobil Rental untuk Wisata | NafaRent',
+
+    ogDescription:
+        'Temukan pilihan mobil rental NafaRent untuk kebutuhan wisata dan perjalanan dengan armada yang nyaman dan siap digunakan.',
+
+    ogType: 'website',
+
+    ogUrl: 'https://nafarent.com/car',
+
+    twitterCard: 'summary_large_image'
+});
+
+useHead({
+    link: [
+        {
+            rel: 'canonical',
+            href: 'https://nafarent.com/car'
+        }
+    ]
+});
+
 </script>
 
 <template>
     <main>
-        <CarIndexHero />
+        <CarIndexHero :hero-img2="heroImage2" />
 
         <div ref="searchBarRef" class="h-1 w-full bg-transparent"></div>
 
