@@ -149,7 +149,7 @@ useHead({
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 relative items-start">
                     <div class="lg:col-span-2 space-y-12">
                         <section>
-                            <h3 class="font-['Cormorant_Garamond'] text-3xl font-bold text-[#1A3C34] mb-6">Fasilitas
+                            <h3 class="font-['Cormorant_Garamond'] text-3xl lg:text-4xl font-semibold text-[#1A3C34] mb-6">Fasilitas
                                 Unit</h3>
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                                 <div v-for="(feat, idx) in car.features" :key="idx"
@@ -165,7 +165,7 @@ useHead({
                         <div class="w-full h-[1px] bg-[#E5E1D8]"></div>
 
                         <section>
-                            <h3 class="font-['Cormorant_Garamond'] text-3xl font-bold text-[#1A3C34] mb-5">Kebijakan
+                            <h3 class="font-['Cormorant_Garamond'] text-3xl lg:text-4xl font-semibold text-[#1A3C34] mb-5">Kebijakan
                                 Sewa</h3>
 
                             <ul v-if="policies.length > 0" class="space-y-3 text-[#6A6658] font-medium text-sm">
