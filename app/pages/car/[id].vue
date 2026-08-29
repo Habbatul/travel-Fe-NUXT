@@ -117,11 +117,11 @@ useHead({
 
         <div v-else-if="car">
             <div :class="[
-                'fixed top-0 left-0 w-full h-[79px] md:h-[80px] z-40 transition-opacity duration-300',
+                'fixed top-0 left-0 w-full h-[65.5px] md:h-[80px] z-40 transition-opacity duration-300',
                 isScrolled ? 'opacity-0 pointer-events-none' : 'bg-[#1A3C34] opacity-100'
             ]"></div>
 
-            <div class="pt-32 pb-20 md:pb-24 px-6 md:px-12 max-w-7xl mx-auto bg-[#F9F7F2] min-h-screen">
+            <div class="pt-26 pb-20 md:pb-24 px-6 md:px-12 max-w-7xl mx-auto bg-[#F9F7F2] min-h-screen">
                 <div
                     class="mb-8 text-[10px] md:text-xs font-bold uppercase tracking-widest text-[#9A9483] flex flex-wrap items-center gap-x-3 gap-y-2">
                     <router-link to="/"
@@ -146,7 +146,7 @@ useHead({
 
                 <CarDetailGallery :images="car.images" :carName="car.name" />
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 relative items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 relative items-start">
                     <div class="lg:col-span-2 space-y-12">
                         <section>
                             <h3 class="font-['Cormorant_Garamond'] text-3xl font-bold text-[#1A3C34] mb-6">Fasilitas

@@ -37,8 +37,6 @@ const fetchCars = async (seatFilter = "") => {
             targetUrl.searchParams.append("seat_filter", seatFilter);
         }
 
-        console.log("Mencoba fetch ke URL:", targetUrl.toString());
-
         const res = await fetch(targetUrl.toString(), {
             headers: {
                 accept: "application/json"
@@ -48,7 +46,6 @@ const fetchCars = async (seatFilter = "") => {
 
         const result = await res.json();
 
-        console.log("Hasil respon API:", result);
 
         if (result.data?.data) {
             cars.value = result.data.data;
@@ -56,7 +53,7 @@ const fetchCars = async (seatFilter = "") => {
             cars.value = [];
         }
     } catch (err) {
-        console.error("Gagal mengambil data mobil:", err);
+        // console.error("Gagal mengambil data mobil:", err);
         cars.value = [];
     } finally {
         loading.value = false;
@@ -64,7 +61,6 @@ const fetchCars = async (seatFilter = "") => {
 };
 
 const handleApplyFilter = (filterValue) => {
-    console.log("Menerima trigger filter dengan value:", filterValue);
     fetchCars(filterValue);
 };
 
