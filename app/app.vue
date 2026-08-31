@@ -62,6 +62,32 @@ onMounted(() => {
 onUnmounted(() => {
   resizeObserver?.disconnect()
 })
+
+const config = useRuntimeConfig();
+
+const whatsappUrl = computed(() => {
+  const phone = (config.public.phoneNumber || '').replace(/\D/g, '');
+  return phone ? `https://wa.me/${phone}` : '#';
+});
+
+const socialLinks = computed(() => [
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/nafarentcartour?igsi=MWt5cHN1bDFkbmR5aA=='
+  },
+  {
+    name: 'TikTok',
+    href: 'https://www.tiktok.com/@nafarentcartour?_r=1&_t=ZS-99JgIdBlhhJ'
+  },
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/share/19fzFY5Bip/?mibextid=wwXIfr'
+  },
+  {
+    name: 'WhatsApp',
+    href: whatsappUrl.value
+  }
+]);
 </script>
 
 <template>
@@ -142,23 +168,18 @@ onUnmounted(() => {
 
   </div>
 
-  <footer :class="[
-    'bg-white pt-20 pb-10 px-8 border-t border-[#E5E1D8] text-center',
-    isCarDetailPage ? 'mb-40 md:mb-1' : 'mb-1'
-  ]">
-    <div class="text-2xl font-['Cormorant_Garamond'] font-bold tracking-[0.3em] uppercase text-[#1A3C34] mb-8">
+  <footer :class="['bg-white pt-20 pb-10 px-8 border-t border-[#E5E1D8] text-center',
+    isCarDetailPage ? 'mb-40 md:mb-1' : 'mb-1']">
+    <div class="text-2xl font-['Cormorant_Garamond'] font-bold tracking-[0.3em] uppercase text-[#1A3C34] mb-7">
       Nafa Rent Car
     </div>
 
-
-    <div class="flex justify-center gap-6 mb-8">
-      <a v-for="sm in [{ name: 'Instagram', href: 'https://www.instagram.com/nafarentcartour?igsi=MWt5cHN1bDFkbmR5aA==' }, { name: 'TikTok', href: 'https://www.tiktok.com/@nafarentcartour?_r=1&_t=ZS-99JgIdBlhhJ' }, { name: 'WhatsApp', href: 'https://wa.me/'}]"
-        :key="sm.name" :href="sm.href" target="_blank" rel="noopener noreferrer"
-        class="text-[10px] font-bold uppercase tracking-widest text-[#9A9483] transition-colors hover:text-[#1A3C34]">{{
-          sm.name }}</a>
+    <div class="flex flex-wrap justify-center gap-4 md:gap-6 mb-9">
+      <a v-for="sm in socialLinks" :key="sm.name" :href="sm.href" target="_blank" rel="noopener noreferrer"
+        class="text-[10px] font-bold uppercase tracking-widest text-[#9A9483] transition-colors hover:text-[#1A3C34]">
+        {{ sm.name }}
+      </a>
     </div>
-
-
 
     <p class="text-[10px] font-medium text-[#9A9483] tracking-[0.2em] uppercase italic">
       © 2026 PT. Nafa Makmur Abadi.
