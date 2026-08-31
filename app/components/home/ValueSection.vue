@@ -34,7 +34,7 @@ defineProps({
                                 }}</span>
                         </div>
                         <p
-                            class="text-lg italic leading-relaxed text-[#D1D1D1] font-['Cormorant_Garamond'] font-medium">
+                            class="text-lg leading-relaxed text-[#D1D1D1] font-['Cormorant_Garamond'] font-medium">
                             "{{ quote.text }}"</p>
                     </div>
                 </div>

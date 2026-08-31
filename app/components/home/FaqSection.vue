@@ -38,13 +38,13 @@ const toggleAccordion = (id) => {
                         class="group border-b border-[#b0aea5]/60 transition-colors duration-300 hover:border-[#1A3C34]/50">
 
                         <button @click="toggleAccordion(faq.id)"
-                            class="flex w-full items-center justify-between py-10 text-left focus:outline-none group cursor-pointer">
+                            class="flex w-full items-center justify-between py-8 text-left focus:outline-none group cursor-pointer">
                             <span class="flex items-center gap-6">
                                 <span class="text-xs font-medium text-[#1A3C34]/40 font-mono italic">
                                     {{ (index + 1).toString().padStart(2, '0') }}
                                 </span>
                                 <h3
-                                    class="font-['Cormorant_Garamond'] pr-5 text-2xl md:text-3xl font-bold text-[#306658] transition-all duration-500 group-hover:pl-2">
+                                    class="font-['Noto_Serif'] font-[580] pr-5 text-xl md:text-[1.4rem] text-[#306658] transition-all duration-500 group-hover:pl-2">
                                     {{ faq.title }}
                                 </h3>
                             </span>
@@ -63,14 +63,21 @@ const toggleAccordion = (id) => {
                             leave-from-class="max-h-[500px] opacity-100" leave-to-class="max-h-0 opacity-0">
                             <div v-if="activeAccordion === faq.id" class="overflow-hidden">
 
-                                <div class="pb-10 pl-8 pr-4 text-black/80 leading-relaxed max-w-3xl font-medium text-[15px]
-                                            [&_p]:mb-4 [&_p:last-child]:mb-0 
-                                            [&_ol]:list-decimal [&_ol]:list-outside [&_ol]:ml-4 [&_ol]:space-y-2 [&_ol]:my-3 [&_ol_li::marker]:text-black [&_ol_li::marker]:font-bold
-                                            [&_ul]:list-disc [&_ul]:list-outside [&_ul]:ml-4 [&_ul]:space-y-2 [&_ul]:my-3 [&_ul_li::marker]:text-black
-                                            [&_li]:pl-2 [&_li]:leading-relaxed
-                                            [&_strong]:font-bold [&_strong]:text-black [&_b]:font-bold [&_b]:text-black
-                                            [&_a]:text-black [&_a]:underline hover:[&_a]:text-black/50 transition-colors"
-                                    v-html="faq.description">
+                              <div class="pb-10 px-2 text-black/80 leading-relaxed font-medium text-[15px] mx-auto w-full
+                                [&_p]:mb-2 [&_p:last-child]:mb-0 [&_p]:text-justify
+
+                                [&_ol]:list-decimal [&_ol]:list-outside [&_ol]:ml-4 [&_ol]:space-y-1 [&_ol]:my-3
+                                [&_ol_li::marker]:text-black [&_ol_li::marker]:font-normal
+
+                                [&_ul]:list-disc [&_ul]:list-outside [&_ul]:ml-4 [&_ul]:space-y-1 [&_ul]:my-3
+                                [&_ul_li::marker]:text-black [&_ul_li::marker]:font-normal
+
+                                [&_li]:pl-2 [&_li]:leading-relaxed [&_li]:font-normal
+
+                                [&_strong]:font-bold [&_strong]:text-black
+                                [&_b]:font-bold [&_b]:text-black
+
+                                [&_a]:text-black [&_a]:underline hover:[&_a]:text-black/50 transition-colors" v-html="faq.description">
                                 </div>
 
                             </div>

@@ -30,10 +30,10 @@ const formatRupiah = (number) => {
 </script>
 
 <template>
-    <div class="relative w-full">
-        <div class="fixed bottom-0 left-0 w-full z-50 bg-white border-t border-[#E5E1D8] p-5 pt-3 shadow-[0_-8px_30px_-12px_rgba(26,60,52,0.28),0_-2px_8px_-4px_rgba(0,0,0,0.08)] md:sticky md:top-28 md:border md:shadow-xl md:p-8 md:block md:w-auto md:z-auto md:rounded-none">
+   <div class="relative w-full h-full pb-0">
+       <div class="fixed bottom-0 left-0 w-full z-50 bg-white border-t border-[#E5E1D8] px-5 py-3 shadow-[0_-8px_30px_-12px_rgba(26,60,52,0.28),0_-2px_8px_-4px_rgba(0,0,0,0.08)] md:static md:sticky md:top-30 md:border md:shadow-xl md:p-8 md:w-full md:z-20 md:rounded-none">
 
-            <div class="hidden md:block border-b border-[#E5E1D8] pb-6 mb-6">
+            <div class="hidden md:block border-b border-[#E5E1D8] pb-6 mb-6 md:mt-2">
                 <p class="text-[10px] font-bold tracking-[0.2em] text-[#9A9483] uppercase mb-2">Tarif Sewa</p>
                 <p class="text-3xl font-bold text-[#1A3C34] font-['Montserrat']">
                     {{ formatRupiah(car.price) }}

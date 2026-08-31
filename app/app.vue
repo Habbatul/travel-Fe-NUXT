@@ -33,16 +33,45 @@ onUnmounted(() => {
 const isCarDetailPage = computed(() => {
   return /(^|\/)car\/[^/]+\/?$/.test(route.path)
 })
+
+// navbar height for car detail page
+const navbarRef = ref(null)
+
+let resizeObserver = null
+
+onMounted(() => {
+  const updateNavbarHeight = () => {
+    if (!navbarRef.value) return
+
+    const height = navbarRef.value.getBoundingClientRect().height
+
+    document.documentElement.style.setProperty(
+      '--navbar-height',
+      `${height}px`
+    )
+
+    console.log('Navbar height updated:', height)
+  }
+
+  updateNavbarHeight()
+
+  resizeObserver = new ResizeObserver(updateNavbarHeight)
+  resizeObserver.observe(navbarRef.value)
+})
+
+onUnmounted(() => {
+  resizeObserver?.disconnect()
+})
 </script>
 
 <template>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap"
     rel="stylesheet">
 
   <div class="min-h-screen bg-[#F9F7F2] font-['Montserrat'] text-[#2C2C2C] selection:bg-[#E0D8C3]">
 
-    <nav :class="[
+    <nav ref="navbarRef" :class="[
       'fixed top-0 z-50 w-full transition-all duration-500 pr-5 pl-1 py-2 md:px-16',
       isScrolled ? 'bg-white/90 backdrop-blur-sm shadow-sm py-2 border-b border-[#E5E1D8]' : 'bg-transparent '
     ]">
@@ -115,18 +144,21 @@ const isCarDetailPage = computed(() => {
 
   <footer :class="[
     'bg-white pt-20 pb-10 px-8 border-t border-[#E5E1D8] text-center',
-    isCarDetailPage ? 'mb-40' : 'mb-0'
+    isCarDetailPage ? 'mb-40 md:mb-1' : 'mb-1'
   ]">
     <div class="text-2xl font-['Cormorant_Garamond'] font-bold tracking-[0.3em] uppercase text-[#1A3C34] mb-8">
       Nafa Rent Car
     </div>
 
+
     <div class="flex justify-center gap-6 mb-8">
-      <a v-for="sm in ['Instagram', 'TikTok', 'WhatsApp']" :key="sm" href="#"
-        class="text-[10px] font-bold uppercase tracking-widest text-[#9A9483] hover:text-[#1A3C34] transition-colors">
-        {{ sm }}
-      </a>
+      <a v-for="sm in [{ name: 'Instagram', href: 'https://www.instagram.com/nafarentcartour?igsi=MWt5cHN1bDFkbmR5aA==' }, { name: 'TikTok', href: 'https://www.tiktok.com/@nafarentcartour?_r=1&_t=ZS-99JgIdBlhhJ' }, { name: 'WhatsApp', href: 'https://wa.me/'}]"
+        :key="sm.name" :href="sm.href" target="_blank" rel="noopener noreferrer"
+        class="text-[10px] font-bold uppercase tracking-widest text-[#9A9483] transition-colors hover:text-[#1A3C34]">{{
+          sm.name }}</a>
     </div>
+
+
 
     <p class="text-[10px] font-medium text-[#9A9483] tracking-[0.2em] uppercase italic">
       © 2026 PT. Nafa Makmur Abadi.

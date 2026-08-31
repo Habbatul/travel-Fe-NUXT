@@ -24,7 +24,7 @@ const heroImage = computed(() => {
 
 <template>
     <section
-        class="relative min-h-[87vh] w-full overflow-hidden flex items-center justify-center pb-20 pt-30 sm:pt-20 lg:pt-25">
+        class="relative min-h-[88vh] w-full overflow-hidden flex items-center justify-center pb-20 pt-30 sm:pt-20 lg:pt-25">
         <div class="absolute inset-0 scale-105">
            <img :src="heroImage" class="h-full w-full object-cover grayscale-[15%] brightness-[0.65]" alt="Mobil Mewah di Jalan" />
         </div>
@@ -64,11 +64,11 @@ const heroImage = computed(() => {
                 <div
                     class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4.5 sm:gap-4 w-full max-w-md mx-auto">
                     <NuxtLink to="/car"
-                        class="w-full max-w-70 sm:w-auto rounded-full bg-[#C5A059] px-8 py-3.5 text-sm font-semibold text-black hover:scale-105 transition">
+                        class="w-full max-w-70 sm:w-auto rounded-sm bg-[#C5A059]/85 hover:bg-[#C5A059] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#142e27] hover:text-black border border-[#E5C788]/60 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.25)] hover:shadow-[0_6px_28px_rgba(197,160,89,0.35)] transition-all duration-300 hover:-translate-y-0.5">
                         Lihat Mobil
                     </NuxtLink>
                     <a :href="`https://wa.me/${useRuntimeConfig().public.phoneNumber}?text=Halo%20Nafa%20Rental,%20saya%20ingin%20memesan%20mobil.`"
-                        class="w-full max-w-70 sm:w-auto rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-sm text-white backdrop-blur-md hover:bg-white/10 transition">
+                        class="w-full max-w-70 sm:w-auto rounded-sm border border-white/30 bg-white/10 hover:bg-white/20 hover:border-white/50 px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.2)] transition-all duration-300 hover:-translate-y-0.5">
                         Hubungi Kami
                     </a>
                 </div>

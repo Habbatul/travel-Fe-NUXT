@@ -116,12 +116,9 @@ useHead({
         </div>
 
         <div v-else-if="car">
-            <div :class="[
-                'fixed top-0 left-0 w-full h-[65.5px] md:h-[80px] z-40 transition-opacity duration-300',
-                isScrolled ? 'opacity-0 pointer-events-none' : 'bg-[#1A3C34] opacity-100'
-            ]"></div>
+           <div :class="['sticky top-0 left-0 w-full z-40 transition-colors duration-300', isScrolled ? 'bg-white/40' : 'bg-[#1A3C34] opacity-100' ]" :style="{ height: 'var(--navbar-height)' }"></div>
 
-            <div class="pt-26 pb-20 md:pb-24 px-6 md:px-12 max-w-7xl mx-auto bg-[#F9F7F2] min-h-screen">
+            <div class="pt-11 pb-16 md:pb-24 px-6 md:px-12 max-w-7xl mx-auto bg-[#F9F7F2] min-h-screen">
                 <div
                     class="mb-8 text-[10px] md:text-xs font-bold uppercase tracking-widest text-[#9A9483] flex flex-wrap items-center gap-x-3 gap-y-2">
                     <router-link to="/"
@@ -153,7 +150,7 @@ useHead({
                                 Unit</h3>
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                                 <div v-for="(feat, idx) in car.features" :key="idx"
-                                    class="border border-[#E5E1D8] p-5 text-center bg-white flex flex-col items-center justify-center gap-3 transition-colors hover:border-[#C5A059]/50 shadow-sm">
+                                    class="border border-[#E5E1D8] p-4 text-center bg-white flex flex-col items-center justify-center gap-3 transition-colors hover:border-[#C5A059]/50 shadow-sm">
                                     <span
                                         class="text-[10px] font-bold tracking-widest uppercase text-[#1A3C34] leading-relaxed">
                                         {{ feat.label }}
@@ -162,16 +159,17 @@ useHead({
                             </div>
                         </section>
 
-                        <div class="w-full h-[1px] bg-[#E5E1D8]"></div>
+                        <div class="w-full h-[1px] bg-[#cecac1]"></div>
 
                         <section>
                             <h3 class="font-['Cormorant_Garamond'] text-3xl lg:text-4xl font-semibold text-[#1A3C34] mb-5">Kebijakan
                                 Sewa</h3>
 
-                            <ul v-if="policies.length > 0" class="space-y-3 text-[#6A6658] font-medium text-sm">
+                            <ul v-if="policies.length > 0" class="space-y-3 text-[#6A6658] font-medium text-sm md:mr-5">
                                 <li v-for="item in policies" :key="item.id" class="flex items-start gap-3">
-                                    <span class="text-[#C5A059] font-bold mt-0.5">•</span>
-                                    {{ item.policy }}
+                                    <span class="text-[#C5A059] font-bold mt-0.5 shrink-0">•</span>
+                                    <div class="leading-relaxed [&_a]:text-[#1A3C34] [&_a]:underline hover:[&_a]:text-[#C5A059] transition-colors"
+                                        v-html="item.policy"></div>
                                 </li>
                             </ul>
 
