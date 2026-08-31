@@ -208,7 +208,7 @@ onUnmounted(() => {
                                         Customer Review </span> <span class="text-[11px] md:text-[12px] text-[#8A846F]/80 tracking-wide">
                                         Scroll to read </span> </div>
                                 <div
-                                    class="max-h-[305px] md:max-h-[253px] overflow-y-auto overscroll-contain px-5 py-5 pr-4 text-justify scrollbar-thin scrollbar-track-[#E9E6DE] scrollbar-thumb-[#C5A059]/55 hover:scrollbar-thumb-[#C5A059]/80 shadow-inside">
+                                    class="min-h-[305px] max-h-[305px] md:min-h-[253px] md:max-h-[253px] overflow-y-auto overscroll-contain px-5 py-5 pr-4 text-justify scrollbar-thin scrollbar-track-[#E9E6DE] scrollbar-thumb-[#C5A059]/55 hover:scrollbar-thumb-[#C5A059]/80 shadow-inside">
                                     <p
                                         class="font-['Cormorant_Garamond'] text-[1.05rem] sm:text-[1.1rem] md:text-[1.2rem] leading-[1.6] text-[#625E54]">
                                         "{{ reviews[currentReviewIndex].text }}" </p>
