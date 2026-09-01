@@ -1,6 +1,9 @@
 <script setup>
-const config = useRuntimeConfig()
-const { data: response, pending, error } = await useFetch(`${config.public.domain}/home`, {
+const config = useRuntimeConfig();
+const domain = (config.public.domain || '').toString().replace(/\/+$/, '');
+
+const { data: response, pending, error } = await useFetch(`${domain}/home`, {
+    key: 'home-data',
     headers: {
         accept: 'application/json'
     }
@@ -11,12 +14,10 @@ const pageData = computed(() => response.value?.data || {});
 const heroImage = computed(() => {
     const raw = pageData.value?.heroImage1;
     if (typeof raw === 'string' && raw.trim()) {
-        return raw.startsWith('http') ? raw : `${config.public.domain}${raw}`;
+        return raw.startsWith('http') ? raw : `${domain}${raw}`;
     }
     return 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2000';
 });
-
-const domain = config.public.domain;
 
 const mappedCars = computed(() => {
     return (pageData.value?.carDisplay || []).map(car => ({

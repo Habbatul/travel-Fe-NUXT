@@ -9,9 +9,10 @@ const showFloatingFilter = ref(false);
 let observer = null;
 
 const config = useRuntimeConfig();
-const domain = config.public.domain;
+const domain = (config.public.domain || '').toString().replace(/\/+$/, '');
 
 const { data: response, pending, error } = await useFetch(`${domain}/home`, {
+    key: 'car-home-data',
     headers: {
         accept: "application/json"
     }

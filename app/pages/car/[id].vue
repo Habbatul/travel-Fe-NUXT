@@ -5,7 +5,7 @@ import { useRoute } from 'vue-router';
 const route = useRoute();
 const carId = route.params.id;
 
-const apiBaseUrl = useRuntimeConfig().public.domain;
+const apiBaseUrl = (useRuntimeConfig().public.domain || '').toString().replace(/\/+$/, '');
 
 const { data, pending, error } = await useAsyncData(`car-detail-${carId}`, async () => {
     const [carRes, policyRes] = await Promise.all([

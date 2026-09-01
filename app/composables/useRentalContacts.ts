@@ -11,41 +11,31 @@ export interface ContactsResponse {
 
 export const useRentalContacts = () => {
   const config = useRuntimeConfig();
-  const domain = config.public.domain;
+  const domain = (config.public.domain || '').toString().replace(/\/+$/, '');
 
-  const contacts = useState<Contact[]>('rental_contacts', () => []);
-  const pending = useState<boolean>('rental_contacts_pending', () => false);
-  const error = useState<Error | null>('rental_contacts_error', () => null);
-
-
-  const getContacts = async (): Promise<Contact[]> => {
-    if (contacts.value.length > 0 || pending.value) {
-      return contacts.value;
-    }
-
-    try {
-      pending.value = true;
-      error.value = null;
-
-      const baseUrl = (domain || '').toString().replace(/\/+$/, '');
-      const response = await $fetch<ContactsResponse>(`${baseUrl}/rental-contacts`);
-      if (response?.data) {
-        contacts.value = response.data;
+  const { data: contactsData, pending, error, refresh } = useAsyncData<Contact[]>(
+    'rental_contacts',
+    async () => {
+      if (!domain) return [];
+      try {
+        const response = await $fetch<ContactsResponse>(`${domain}/rental-contacts`);
+        return response?.data || [];
+      } catch (err) {
+        console.error('[useRentalContacts] Error fetching contacts:', err);
+        return [];
       }
-    } catch (err: any) {
-      error.value = err;
-      console.error('[useRentalContacts] Error fetching contacts:', err);
-    } finally {
-      pending.value = false;
+    },
+    {
+      default: () => [],
+      lazy: false
     }
+  );
 
-    return contacts.value;
-  };
-
-  const allContacts = computed<Contact[]>(() => contacts.value);
+  const contacts = computed<Contact[]>(() => contactsData.value || []);
+  const allContacts = computed<Contact[]>(() => contactsData.value || []);
 
   const whatsappContact = computed<Contact | undefined>(() => {
-    return contacts.value.find((contact) => {
+    return allContacts.value.find((contact) => {
       const name = contact.media_name?.toLowerCase() || '';
       return name.includes('whatsapp') || name.trim() === 'wa';
     });
@@ -54,6 +44,14 @@ export const useRentalContacts = () => {
   const whatsappUri = computed<string>(() => {
     return whatsappContact.value?.uri_media || '';
   });
+
+  const getContacts = async (): Promise<Contact[]> => {
+    if (contactsData.value && contactsData.value.length > 0) {
+      return contactsData.value;
+    }
+    await refresh();
+    return contactsData.value || [];
+  };
 
   return {
     contacts,
