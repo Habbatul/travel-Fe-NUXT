@@ -30,11 +30,11 @@ defineProps({
                         <div class="absolute -right-4 -top-4 text-white/5 text-8xl font-serif select-none">“</div>
                         <div class="flex items-center gap-4  mb-4">
                             <div class="w-8 h-[1px] bg-[#C5A059]"></div>
-                            <span class="text-xs font-bold tracking-[0.2em] text-[#C5A059] uppercase">{{ quote.title
+                            <span class="text-[0.75rem] md:text-xs font-bold tracking-[0.2em] text-[#C5A059] uppercase">{{ quote.title
                                 }}</span>
                         </div>
                         <p
-                            class="text-lg leading-relaxed text-[#D1D1D1] font-['Cormorant_Garamond'] font-medium">
+                            class="text-base md:text-lg md:leading-relaxed text-[#D1D1D1] font-['Cormorant_Garamond'] font-medium">
                             "{{ quote.text }}"</p>
                     </div>
                 </div>

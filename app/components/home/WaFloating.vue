@@ -57,7 +57,7 @@ onUnmounted(() => {
             </transition>
 
             <a :href="whatsappHref" target="_blank" rel="noopener noreferrer"
-                class="flex items-center justify-center w-[55px] h-[55px] bg-[#1b9d4bd1] text-white rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 group"
+                class="flex items-center justify-center w-[55px] h-[55px] bg-[#1b9d4bd1] text-white rounded-full shadow-2xl hover:scale-105 transition-transform duration-300 group"
                 aria-label="Hubungi kami melalui WhatsApp">
 
                 <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" viewBox="0 0 16 16">

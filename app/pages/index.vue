@@ -111,17 +111,17 @@ useHead({
 
         <HomeHeroSection :data="pageData.heroSection" :hero-img="heroImage" :is-error="!!error" />
 
-        <LazyHomeCarSection :cars="mappedCars" :section-data="pageData.section2" :is-error="!!error" />
+        <HomeCarSection :cars="mappedCars" :section-data="pageData.section2" :is-error="!!error" />
 
-        <LazyHomeValueSection :quotes="mappedQuotes" :is-error="!!error" />
+        <HomeValueSection :quotes="mappedQuotes" :is-error="!!error" />
 
-        <LazyHomeGallerySection :images="mappedGallery" :is-error="!!error" />
+        <HomeGallerySection :images="mappedGallery" :is-error="!!error" />
 
-        <LazyHomeTestimonialSection :reviews="mappedReviews" :is-error="!!error" />
+        <HomeTestimonialSection :reviews="mappedReviews" :is-error="!!error" />
 
-        <LazyHomeFaqSection :faqs="mappedFaqs" :is-error="!!error" />
+        <HomeFaqSection :faqs="mappedFaqs" :is-error="!!error" />
 
-        <LazyHomeWaFloating />
+        <HomeWaFloating />
 
     </main>
 </template>

@@ -32,17 +32,12 @@ const whatsappOrderUrl = computed(() => {
 
 <template>
     <section
-        class="relative min-h-[88vh] w-full overflow-hidden flex items-center justify-center pb-20 pt-30 sm:pt-20 lg:pt-25 bg-[#1A3C34]">
+        class="relative min-h-[88vh] w-full overflow-hidden flex items-center justify-center pb-25 pt-27 lg:pt-25 bg-[#1A3C34]">
         <div class="absolute inset-0 scale-105">
            <img
                 :src="heroImage"
                 class="h-full w-full object-cover grayscale-[15%] brightness-[0.65]"
                 alt="Rental Mobil Mewah NafaRent"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                width="1920"
-                height="1080"
            />
         </div>
         <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-[#1A3C34]/60 to-[#1A3C34]/80 pointer-events-none"></div>
@@ -74,12 +69,12 @@ const whatsappOrderUrl = computed(() => {
                     </span>
                 </div>
 
-                <p class="mt-6 md:mt-7 max-w-xl mx-auto text-sm md:text-base text-white/70 leading-relaxed px-2">
+                <p class="mt-6 md:mt-7 max-w-xl mx-auto text-[13px] md:text-base text-white/70 leading-relaxed px-2">
                     {{ data.description }}
                 </p>
 
                 <div
-                    class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4.5 sm:gap-4 w-full max-w-md mx-auto">
+                    class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4.5 sm:gap-4 w-full max-w-md mx-auto">
                     <NuxtLink to="/car"
                         class="w-full max-w-70 sm:w-auto rounded-sm bg-[#C5A059]/85 hover:bg-[#C5A059] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#142e27] hover:text-black border border-[#E5C788]/60 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.25)] hover:shadow-[0_6px_28px_rgba(197,160,89,0.35)] transition-all duration-300 hover:-translate-y-0.5">
                         Lihat Mobil

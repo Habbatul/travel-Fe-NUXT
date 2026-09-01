@@ -25,7 +25,7 @@ const prevImage = () => {
         <transition-group name="fade" tag="div" class="relative w-full h-full"> <img
                 v-for="(img, idx) in images" v-show="activeImageIndex === idx" :key="idx" :src="img"
                 :alt="`Foto ${carName} ${idx + 1}`" class=" absolute inset-0 w-full h-full object-cover select-none "
-                loading="lazy" draggable="false" />
+                draggable="false" />
         </transition-group>
         <div class=" absolute inset-0 pointer-events-none bg-gradient-to-t from-black/20 via-transparent to-black/10 "></div> 
 

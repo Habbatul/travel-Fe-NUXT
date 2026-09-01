@@ -169,10 +169,6 @@ onUnmounted(() => {
                                 :src="images[currentGalleryIndex]"
                                 class="absolute inset-0 w-full h-full object-cover scale-[1.015]"
                                 alt="Dokumentasi Perjalanan NafaRent"
-                                loading="lazy"
-                                decoding="async"
-                                width="1200"
-                                height="600"
                             />
                         </transition>
 
@@ -244,7 +240,7 @@ onUnmounted(() => {
 
                 <div class="relative mt-7 flex items-center justify-center text-[#306658]/80">
 
-                    <span class="w-1/2 pr-5 text-right text-[11px] uppercase tracking-[0.28em]">
+                    <span class="w-1/2 pr-5 text-right text-[10px] md:text-[11px] uppercase tracking-[0.28em]">
                         Perjalanan Tak Terlupakan
                     </span>
 
@@ -252,7 +248,7 @@ onUnmounted(() => {
                         class="absolute left-1/2 top-1/2 size-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C5A059]">
                     </span>
 
-                    <span class="w-1/2 pl-5 text-left text-[11px] uppercase tracking-[0.28em]">
+                    <span class="w-1/2 pl-5 text-left text-[10px] md:text-[11px] uppercase tracking-[0.28em]">
                         Bersama Nafa Rental
                     </span>
 

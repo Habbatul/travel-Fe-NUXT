@@ -23,12 +23,12 @@ defineProps({
                 <div class="mb-20 text-center max-w-3xl mx-auto">
                     <h2
                         class="font-['Cormorant_Garamond'] text-4xl font-bold md:text-5xl text-[#306658] mb-8">
-                        <div class="leading-[1.15]">{{ sectionData?.title1 || 'Sewa Mobil untuk Berwisata' }}</div>
+                        <div class="leading-[1.1]">{{ sectionData?.title1 || 'Sewa Mobil untuk Berwisata' }}</div>
                          <div
-                            class="italic font-normal text-[#C5A059] leading-[1.2] mt-1">{{ sectionData?.title2 }}</div>
+                            class="italic font-normal text-[#C5A059] leading-[1.2] mt-1 md:mt-2">{{ sectionData?.title2 }}</div>
                     </h2>
                     <div class="w-16 h-[1px] bg-[#C5A059] mx-auto mb-8"></div>
-                    <p class="mb-10 text-[#6A6658] leading-relaxed tracking-wide">{{ sectionData?.description }}</p>
+                    <p class="mb-10 text-[#6A6658] leading-relaxed tracking-wide text-sm md:text-base">{{ sectionData?.description }}</p>
                     <div class="w-16 h-[1px] bg-[#C5A059] mx-auto"></div>
                 </div>
 
@@ -41,11 +41,7 @@ defineProps({
                             <img
                                 :src="car.img"
                                 :alt="car.name"
-                                loading="lazy"
-                                decoding="async"
-                                width="600"
-                                height="500"
-                                class="h-full w-full object-cover transition-transform duration-600 group-hover:scale-110" />
+                                class="h-full w-full object-cover transition-transform duration-600 group-hover:scale-105" />
                         </div>
                         <h3
                             class="font-['Cormorant_Garamond'] text-2xl font-bold text-[#1A3C34] mb-2 uppercase tracking-wide">
@@ -74,14 +70,10 @@ defineProps({
                             :key="'dummy-' + car.id"
                             :class="['flex-col items-center text-center', index === 0 ? 'flex' : 'hidden md:flex']">
                             <div
-                                class="relative w-full aspect-[6/5] mb-8 overflow-hidden border border-[#E5E1D8] p-3 bg-[#F9F7F2]">
+                                class="relative w-full aspect-[6/5] mb-8 overflow-hidden border border-[#E5E1D8] p-3 bg-white">
                                 <img
                                     :src="car.img"
                                     :alt="car.name || 'Pilihan mobil NafaRent'"
-                                    loading="lazy"
-                                    decoding="async"
-                                    width="600"
-                                    height="500"
                                     class="h-full w-full object-cover opacity-80" />
                             </div>
                         </div>

@@ -67,7 +67,7 @@ const isCarDetailPage = computed(() => {
 const config = useRuntimeConfig();
 
 const { getContacts, allContacts } = useRentalContacts();
-await getContacts();
+getContacts();
 
 const socialLinks = computed(() => {
   if (allContacts.value?.length) {
