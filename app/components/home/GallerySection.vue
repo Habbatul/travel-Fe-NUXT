@@ -9,9 +9,12 @@ const props = defineProps({
     isError: Boolean
 });
 
+const sectionRef = ref(null);
 const currentGalleryIndex = ref(0);
 let galleryInterval = null;
 const isGalleryAnimating = ref(false);
+let sectionObserver = null;
+let isSectionVisible = false;
 
 const nextGallery = () => {
     if (!props.images.length || isGalleryAnimating.value) return;
@@ -30,19 +33,19 @@ const prevGallery = () => {
 const handleNext = () => {
     nextGallery();
     stopGalleryTimer();
-    startGalleryTimer();
+    if (isSectionVisible) startGalleryTimer();
 };
 
 const handlePrev = () => {
     prevGallery();
     stopGalleryTimer();
-    startGalleryTimer();
+    if (isSectionVisible) startGalleryTimer();
 };
 
 const startGalleryTimer = () => {
     stopGalleryTimer();
 
-    if (props.images.length > 1) {
+    if (props.images.length > 1 && isSectionVisible && typeof document !== 'undefined' && !document.hidden) {
         galleryInterval = setInterval(nextGallery, 3500);
     }
 };
@@ -63,7 +66,7 @@ const changeGallery = (index) => {
     currentGalleryIndex.value = index;
 
     stopGalleryTimer();
-    startGalleryTimer();
+    if (isSectionVisible) startGalleryTimer();
 };
 
 const onGalleryAnimStart = () => {
@@ -74,17 +77,48 @@ const onGalleryAnimEnd = () => {
     isGalleryAnimating.value = false;
 };
 
+const handleVisibilityChange = () => {
+    if (document.hidden) {
+        stopGalleryTimer();
+    } else if (isSectionVisible) {
+        startGalleryTimer();
+    }
+};
+
 onMounted(() => {
-    startGalleryTimer();
+    if (typeof IntersectionObserver !== 'undefined' && sectionRef.value) {
+        sectionObserver = new IntersectionObserver((entries) => {
+            const entry = entries[0];
+            isSectionVisible = !!entry?.isIntersecting;
+            if (isSectionVisible) {
+                startGalleryTimer();
+            } else {
+                stopGalleryTimer();
+            }
+        }, { threshold: 0.1 });
+
+        sectionObserver.observe(sectionRef.value);
+    } else {
+        isSectionVisible = true;
+        startGalleryTimer();
+    }
+
+    if (typeof document !== 'undefined') {
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+    }
 });
 
 onUnmounted(() => {
     stopGalleryTimer();
+    sectionObserver?.disconnect();
+    if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+    }
 });
 </script>
 
 <template>
-    <section class="relative pb-25 pt-24 md:py-30 px-4 sm:px-6 bg-[#fffbf8] overflow-hidden">
+    <section ref="sectionRef" class="relative pb-25 pt-24 md:py-30 px-4 sm:px-6 bg-[#fffbf8] overflow-hidden">
 
         <div
             class="absolute -top-32 left-1/2 -translate-x-1/2 w-[380px] h-[380px] rounded-full bg-[#C5A059]/[0.05] blur-[100px] pointer-events-none">
@@ -130,8 +164,16 @@ onUnmounted(() => {
                         class="relative aspect-[4/3] sm:aspect-[16/10] md:aspect-[2/1] w-full overflow-hidden bg-[#ebe6df] border border-[#E5E1D8] shadow-[0_18px_50px_rgba(48,54,49,0.12)]">
 
                         <transition name="crossfade" @before-enter="onGalleryAnimStart" @after-enter="onGalleryAnimEnd">
-                            <img :key="currentGalleryIndex" :src="images[currentGalleryIndex]"
-                                class="absolute inset-0 w-full h-full object-cover scale-[1.015]" alt="Gallery Image" />
+                            <img
+                                :key="currentGalleryIndex"
+                                :src="images[currentGalleryIndex]"
+                                class="absolute inset-0 w-full h-full object-cover scale-[1.015]"
+                                alt="Dokumentasi Perjalanan NafaRent"
+                                loading="lazy"
+                                decoding="async"
+                                width="1200"
+                                height="600"
+                            />
                         </transition>
 
                         <div

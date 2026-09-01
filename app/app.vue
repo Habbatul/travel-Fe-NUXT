@@ -10,11 +10,21 @@ const toggleMobileMenu = () => {
   isMobileMenuOpen.value = !isMobileMenuOpen.value
 }
 
+let isScrollTicking = false
 const handleScroll = () => {
-  isScrolled.value = window.scrollY > 20
+  if (!isScrollTicking) {
+    window.requestAnimationFrame(() => {
+      const scrolled = window.scrollY > 20
+      if (isScrolled.value !== scrolled) {
+        isScrolled.value = scrolled
+      }
 
-  if (isScrolled.value && isMobileMenuOpen.value) {
-    isMobileMenuOpen.value = false
+      if (scrolled && isMobileMenuOpen.value) {
+        isMobileMenuOpen.value = false
+      }
+      isScrollTicking = false
+    })
+    isScrollTicking = true
   }
 }
 
@@ -22,79 +32,55 @@ const closeMenu = () => {
   isMobileMenuOpen.value = false
 }
 
+const navbarRef = ref(null)
+let resizeObserver = null
+
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
+  window.addEventListener('scroll', handleScroll, { passive: true })
+
+  const updateNavbarHeight = () => {
+    if (!navbarRef.value) return
+    const height = navbarRef.value.getBoundingClientRect().height
+    document.documentElement.style.setProperty(
+      '--navbar-height',
+      `${height}px`
+    )
+  }
+
+  updateNavbarHeight()
+
+  if (typeof ResizeObserver !== 'undefined' && navbarRef.value) {
+    resizeObserver = new ResizeObserver(updateNavbarHeight)
+    resizeObserver.observe(navbarRef.value)
+  }
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
+  resizeObserver?.disconnect()
 })
 
 const isCarDetailPage = computed(() => {
   return /(^|\/)car\/[^/]+\/?$/.test(route.path)
 })
 
-// navbar height for car detail page
-const navbarRef = ref(null)
-
-let resizeObserver = null
-
-onMounted(() => {
-  const updateNavbarHeight = () => {
-    if (!navbarRef.value) return
-
-    const height = navbarRef.value.getBoundingClientRect().height
-
-    document.documentElement.style.setProperty(
-      '--navbar-height',
-      `${height}px`
-    )
-
-    console.log('Navbar height updated:', height)
-  }
-
-  updateNavbarHeight()
-
-  resizeObserver = new ResizeObserver(updateNavbarHeight)
-  resizeObserver.observe(navbarRef.value)
-})
-
-onUnmounted(() => {
-  resizeObserver?.disconnect()
-})
-
 const config = useRuntimeConfig();
 
-const whatsappUrl = computed(() => {
-  const phone = (config.public.phoneNumber || '').replace(/\D/g, '');
-  return phone ? `https://wa.me/${phone}` : '#';
-});
+const { getContacts, allContacts } = useRentalContacts();
+await getContacts();
 
-const socialLinks = computed(() => [
-  {
-    name: 'Instagram',
-    href: 'https://www.instagram.com/nafarentcartour?igsi=MWt5cHN1bDFkbmR5aA=='
-  },
-  {
-    name: 'TikTok',
-    href: 'https://www.tiktok.com/@nafarentcartour?_r=1&_t=ZS-99JgIdBlhhJ'
-  },
-  {
-    name: 'Facebook',
-    href: 'https://www.facebook.com/share/19fzFY5Bip/?mibextid=wwXIfr'
-  },
-  {
-    name: 'WhatsApp',
-    href: whatsappUrl.value
+const socialLinks = computed(() => {
+  if (allContacts.value?.length) {
+    return allContacts.value.map(item => ({
+      name: item.media_name,
+      href: item.uri_media
+    }));
   }
-]);
+  return [];
+});
 </script>
 
 <template>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
-
   <div class="min-h-screen bg-[#F9F7F2] font-['Montserrat'] text-[#2C2C2C] selection:bg-[#E0D8C3]">
 
     <nav ref="navbarRef" :class="[

@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
 const props = defineProps({
     faqs: {
@@ -9,7 +9,17 @@ const props = defineProps({
     isError: Boolean
 });
 
-const activeAccordion = ref(props.faqs.length > 0 ? props.faqs[0].id : null);
+const activeAccordion = ref(null);
+
+watch(
+    () => props.faqs,
+    (newFaqs) => {
+        if (newFaqs && newFaqs.length > 0 && activeAccordion.value === null) {
+            activeAccordion.value = newFaqs[0].id;
+        }
+    },
+    { immediate: true }
+);
 
 const toggleAccordion = (id) => {
     activeAccordion.value = activeAccordion.value === id ? null : id;
@@ -26,10 +36,10 @@ const toggleAccordion = (id) => {
                 <div class="mb-12 text-center">
                     <span class="text-xs uppercase tracking-[0.3em] text-[#1A3C34]/90 font-medium mb-4 block">Tekan
                         Topik yang ingin diketahui</span>
-                    <h1
+                    <h2
                         class="font-['Cormorant_Garamond'] text-[2.1rem] md:text-[2.9rem] font-bold text-[#1A3C34] leading-tight">
                         Telusuri Informasi yang <br class="hidden md:block"> Sering Ditanyakan
-                    </h1>
+                    </h2>
                     <div class="my-8 w-30 h-[3px] bg-[#C5A059]/60 mx-auto"></div>
                 </div>
 
@@ -38,6 +48,7 @@ const toggleAccordion = (id) => {
                         class="group border-b border-[#b0aea5]/60 transition-colors duration-300 hover:border-[#1A3C34]/50">
 
                         <button @click="toggleAccordion(faq.id)"
+                            :aria-expanded="activeAccordion === faq.id"
                             class="flex w-full items-center justify-between py-8 text-left focus:outline-none group cursor-pointer">
                             <span class="flex items-center gap-6">
                                 <span class="text-xs font-medium text-[#1A3C34]/40 font-mono italic">
@@ -62,24 +73,22 @@ const toggleAccordion = (id) => {
                             enter-from-class="max-h-0 opacity-0" enter-to-class="max-h-[500px] opacity-100"
                             leave-from-class="max-h-[500px] opacity-100" leave-to-class="max-h-0 opacity-0">
                             <div v-if="activeAccordion === faq.id" class="overflow-hidden">
+                                <div class="pb-10 px-2 text-black/80 leading-relaxed font-medium text-[15px] mx-auto w-full
+                                    [&_p]:mb-2 [&_p:last-child]:mb-0 [&_p]:text-justify [&_p]:break-words
 
-                              <div class="pb-10 px-2 text-black/80 leading-relaxed font-medium text-[15px] mx-auto w-full
-                                [&_p]:mb-2 [&_p:last-child]:mb-0 [&_p]:text-justify
+                                    [&_ol]:list-decimal [&_ol]:list-outside [&_ol]:ml-4 [&_ol]:space-y-1 [&_ol]:my-3
+                                    [&_ol_li::marker]:text-black [&_ol_li::marker]:font-normal
 
-                                [&_ol]:list-decimal [&_ol]:list-outside [&_ol]:ml-4 [&_ol]:space-y-1 [&_ol]:my-3
-                                [&_ol_li::marker]:text-black [&_ol_li::marker]:font-normal
+                                    [&_ul]:list-disc [&_ul]:list-outside [&_ul]:ml-4 [&_ul]:space-y-1 [&_ul]:my-3
+                                    [&_ul_li::marker]:text-black [&_ul_li::marker]:font-normal
 
-                                [&_ul]:list-disc [&_ul]:list-outside [&_ul]:ml-4 [&_ul]:space-y-1 [&_ul]:my-3
-                                [&_ul_li::marker]:text-black [&_ul_li::marker]:font-normal
+                                    [&_li]:pl-2 [&_li]:leading-relaxed [&_li]:font-normal
 
-                                [&_li]:pl-2 [&_li]:leading-relaxed [&_li]:font-normal
+                                    [&_strong]:font-bold [&_strong]:text-black
+                                    [&_b]:font-bold [&_b]:text-black
 
-                                [&_strong]:font-bold [&_strong]:text-black
-                                [&_b]:font-bold [&_b]:text-black
-
-                                [&_a]:text-black [&_a]:underline hover:[&_a]:text-black/50 transition-colors" v-html="faq.description">
+                                    [&_a]:text-black [&_a]:underline hover:[&_a]:text-black/50 transition-colors" v-html="faq.description">
                                 </div>
-
                             </div>
                         </transition>
                     </div>

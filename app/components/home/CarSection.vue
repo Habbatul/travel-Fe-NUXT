@@ -36,8 +36,14 @@ defineProps({
                         class="group flex flex-col items-center text-center">
 
                         <div
-                            class="relative w-full aspect-[6/5] mb-8 overflow-hidden border border-[#E5E1D8] p-3 bg-white transition-shadow duration-100 group-hover:shadow-xl">
-                            <img :src="car.img" :alt="car.name"
+                            class="relative w-full aspect-[6/5] mb-8 overflow-hidden border border-[#E5E1D8] p-3 bg-[#F9F7F2] transition-shadow duration-100 group-hover:shadow-xl">
+                            <img
+                                :src="car.img"
+                                :alt="car.name"
+                                loading="lazy"
+                                decoding="async"
+                                width="600"
+                                height="500"
                                 class="h-full w-full object-cover transition-transform duration-600 group-hover:scale-110" />
                         </div>
                         <h3
@@ -67,8 +73,15 @@ defineProps({
                             :key="'dummy-' + car.id"
                             :class="['flex-col items-center text-center', index === 0 ? 'flex' : 'hidden md:flex']">
                             <div
-                                class="relative w-full aspect-[6/5] mb-8 overflow-hidden border border-[#E5E1D8] p-3 bg-white">
-                                <img :src="car.img" class="h-full w-full object-cover opacity-80" />
+                                class="relative w-full aspect-[6/5] mb-8 overflow-hidden border border-[#E5E1D8] p-3 bg-[#F9F7F2]">
+                                <img
+                                    :src="car.img"
+                                    :alt="car.name || 'Pilihan mobil NafaRent'"
+                                    loading="lazy"
+                                    decoding="async"
+                                    width="600"
+                                    height="500"
+                                    class="h-full w-full object-cover opacity-80" />
                             </div>
                         </div>
                     </div>

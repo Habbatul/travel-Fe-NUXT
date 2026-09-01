@@ -1,4 +1,3 @@
-```vue
 <script setup>
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue';
 
@@ -13,6 +12,7 @@ const props = defineProps({
     }
 });
 
+const sectionRef = ref(null);
 const currentReviewIndex = ref(0);
 const isPaused = ref(false);
 
@@ -20,13 +20,13 @@ const indicatorContainer = ref(null);
 const indicatorButtons = ref([]);
 
 let reviewTimer = null;
+let sectionObserver = null;
+let isSectionVisible = false;
 
 const AUTOPLAY_DELAY = 10000;
 
-
 const hasReviews = () => props.reviews.length > 0;
 const hasMultipleReviews = () => props.reviews.length > 1;
-
 
 const clearReviewTimer = () => {
     if (reviewTimer !== null) {
@@ -38,13 +38,23 @@ const clearReviewTimer = () => {
 const scheduleNextReview = () => {
     clearReviewTimer();
 
-    if (!hasMultipleReviews() || isPaused.value) return;
+    if (!hasMultipleReviews() || isPaused.value || !isSectionVisible) return;
+    if (typeof document !== 'undefined' && document.hidden) return;
 
     reviewTimer = setTimeout(() => {
         nextReview();
     }, AUTOPLAY_DELAY);
 };
 
+const pauseReviewTimer = () => {
+    clearReviewTimer();
+};
+
+const resumeReviewTimer = () => {
+    if (!isPaused.value && isSectionVisible) {
+        scheduleNextReview();
+    }
+};
 
 const centerActiveIndicator = async () => {
     await nextTick();
@@ -67,7 +77,6 @@ const centerActiveIndicator = async () => {
 
     container.scrollLeft += offset;
 };
-
 
 const setReview = (index, { restartTimer = true } = {}) => {
     const total = props.reviews.length;
@@ -110,7 +119,6 @@ const changeReview = (index) => {
     setReview(index);
 };
 
-
 const togglePause = () => {
     isPaused.value = !isPaused.value;
 
@@ -122,20 +130,13 @@ const togglePause = () => {
     scheduleNextReview();
 };
 
-
-const scrollIndicators = (direction) => {
-    const container = indicatorContainer.value;
-
-    if (!container) return;
-
-    const amount = container.clientWidth * 0.7;
-
-    container.scrollBy({
-        left: direction === 'next' ? amount : -amount,
-        behavior: 'smooth'
-    });
+const handleVisibilityChange = () => {
+    if (document.hidden) {
+        clearReviewTimer();
+    } else if (isSectionVisible && !isPaused.value) {
+        scheduleNextReview();
+    }
 };
-
 
 watch(
     () => props.reviews.length,
@@ -153,29 +154,51 @@ watch(
         await nextTick();
 
         centerActiveIndicator();
-        scheduleNextReview();
+        if (isSectionVisible) {
+            scheduleNextReview();
+        }
     }
 );
-
 
 onMounted(async () => {
     if (!hasReviews()) return;
 
     await nextTick();
-
     centerActiveIndicator();
-    scheduleNextReview();
+
+    if (typeof IntersectionObserver !== 'undefined' && sectionRef.value) {
+        sectionObserver = new IntersectionObserver((entries) => {
+            const entry = entries[0];
+            isSectionVisible = !!entry?.isIntersecting;
+            if (isSectionVisible) {
+                scheduleNextReview();
+            } else {
+                clearReviewTimer();
+            }
+        }, { threshold: 0.1 });
+
+        sectionObserver.observe(sectionRef.value);
+    } else {
+        isSectionVisible = true;
+        scheduleNextReview();
+    }
+
+    if (typeof document !== 'undefined') {
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+    }
 });
 
 onUnmounted(() => {
     clearReviewTimer();
+    sectionObserver?.disconnect();
+    if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+    }
 });
 </script>
-```
-
 
 <template>
-    <section class="py-24 md:py-30 bg-[#F2F0E9] px-4 sm:px-6 overflow-hidden">
+    <section ref="sectionRef" class="py-24 md:py-30 bg-[#F2F0E9] px-4 sm:px-6 overflow-hidden">
         <div class="max-w-3xl mx-auto text-center">
             <div v-if="isError || !reviews.length"
                 class="text-center py-20 text-[#306658]/50 border border-dashed border-[#E5E1D8]"> Ulasan Gagal Dimuat
@@ -207,11 +230,12 @@ onUnmounted(() => {
                                     <span class="text-[10px] uppercase tracking-[0.2em] text-[#306658]/70 font-medium">
                                         Customer Review </span> <span class="text-[11px] md:text-[12px] text-[#8A846F]/80 tracking-wide">
                                         Scroll to read </span> </div>
-                                <div
-                                    class="min-h-[278px] max-h-[278px] md:min-h-[255px] md:max-h-[255px] overflow-y-auto overscroll-contain px-5 py-5 pr-4 text-justify scrollbar-thin scrollbar-track-[#E9E6DE] scrollbar-thumb-[#C5A059]/55 hover:scrollbar-thumb-[#C5A059]/80 shadow-inside">
+                               <div
+                                    class="min-h-[278px] max-h-[278px] md:min-h-[255px] md:max-h-[255px] overflow-y-auto overscroll-contain px-5 py-5 pr-4 text-center shadow-inside review-scroll">
                                     <p
-                                        class="font-['Cormorant_Garamond'] text-[1.05rem] sm:text-[1.1rem] md:text-[1.2rem] leading-[1.6] text-[#625E54]">
-                                        "{{ reviews[currentReviewIndex].text }}" </p>
+                                        class="font-['Cormorant_Garamond'] text-[1.05rem] sm:text-[1.1rem] md:text-[1.2rem] leading-[1.6] text-[#44423c]">
+                                        "{{ reviews[currentReviewIndex].text }}"
+                                    </p>
                                 </div>
                             </div>
                             <div class="mt-7 mb-2">
@@ -302,5 +326,27 @@ onUnmounted(() => {
     .slide-fade-leave-to {
         opacity: 0.2;
         transform: translateY(-6px);
+    }
+
+    /* .review-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(197, 160, 89, 0.45) transparent;
+    } */
+
+    .review-scroll::-webkit-scrollbar {
+        width: 2px;
+    }
+
+    .review-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .review-scroll::-webkit-scrollbar-thumb {
+        background: rgba(197, 160, 89, 0.45);
+        border-radius: 9999px;
+    }
+
+    .review-scroll::-webkit-scrollbar-thumb:hover {
+        background: rgba(197, 160, 89, 0.7);
     }
 </style>

@@ -8,22 +8,30 @@ const { data: response, pending, error } = await useFetch(`${config.public.domai
 
 const pageData = computed(() => response.value?.data || {});
 
-const heroImage = computed(() => { return pageData.value.heroImage1.trim() ? config.public.domain + pageData.value.heroImage1 : ''})
+const heroImage = computed(() => {
+    const raw = pageData.value?.heroImage1;
+    if (typeof raw === 'string' && raw.trim()) {
+        return raw.startsWith('http') ? raw : `${config.public.domain}${raw}`;
+    }
+    return 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2000';
+});
+
+const domain = config.public.domain;
 
 const mappedCars = computed(() => {
-    return (pageData.value.carDisplay || []).map(car => ({
+    return (pageData.value?.carDisplay || []).map(car => ({
         id: car.id,
         name: car.name,
         price: new Intl.NumberFormat('id-ID').format(car.price),
         seats: `${car.seats} Seat`,
         img: car.images && car.images.length > 0
-            ? (car.images[0].startsWith('/') ? `${useRuntimeConfig().public.domain}${car.images[0]}` : car.images[0])
+            ? (car.images[0].startsWith('/') ? `${domain}${car.images[0]}` : car.images[0])
             : 'https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=800'
     }));
 });
 
 const mappedQuotes = computed(() => {
-    return (pageData.value.quotes || []).map(q => ({
+    return (pageData.value?.quotes || []).map(q => ({
         id: q.id,
         title: q.title,
         text: q.content
@@ -37,16 +45,16 @@ const fallbackGallery = [
 ];
 
 const mappedGallery = computed(() => {
-    const archives = pageData.value.travelArchives || [];
+    const archives = pageData.value?.travelArchives || [];
     if (archives.length === 0) return fallbackGallery;
     return archives
-        .sort((a, b) => a.sort_order - b.sort_order)
-        .map(a => a.image_url.startsWith('/') ? `${useRuntimeConfig().public.domain}${a.image_url}` : a.image_url);
+        .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
+        .map(a => (a.image_url && a.image_url.startsWith('/')) ? `${domain}${a.image_url}` : (a.image_url || fallbackGallery[0]));
 });
 
 const mappedFaqs = computed(() => {
-    return (pageData.value.information || [])
-        .sort((a, b) => a.sort - b.sort)
+    return (pageData.value?.information || [])
+        .sort((a, b) => (a.sort || 0) - (b.sort || 0))
         .map(f => ({
             id: f.id,
             title: f.title,
@@ -55,7 +63,7 @@ const mappedFaqs = computed(() => {
 });
 
 const mappedReviews = computed(() => {
-    return (pageData.value.customerReviews || []).map(r => ({
+    return (pageData.value?.customerReviews || []).map(r => ({
         id: r.id,
         rating: r.star,
         text: r.review,
@@ -63,15 +71,6 @@ const mappedReviews = computed(() => {
         role: r.job
     }));
 });
-
-// const fallbackCities = [
-//     { name: 'Magelang', desc: 'Kota Sejuta Bunga dengan banyak tempat wisata menarik', img: 'https://images.unsplash.com/photo-1596438459194-f275f413d6ff?q=80&w=800' },
-//     { name: 'Muntilan', desc: 'Gerbang utama menuju kemegahan Candi Borobudur', img: 'https://images.unsplash.com/photo-1626244670050-488825c8989c?q=80&w=800' },
-//     { name: 'Yogyakarta', desc: 'Kota Budaya yang selalu merindukan untuk dikunjungi', img: 'https://images.unsplash.com/photo-1584810359583-96fc3448beaa?q=80&w=800' },
-//     { name: 'Semarang', desc: 'Harmoni sejarah kolonial dan kuliner pesisir Jawa', img: 'https://images.unsplash.com/photo-1627844007810-7212459e9842?q=80&w=800' },
-//     { name: 'Solo', desc: 'Pusat tradisi Jawa yang kental dengan keramahan', img: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=800' },
-//     { name: 'Bandung', desc: 'Paris van Java yang sejuk dan penuh tren gaya hidup', img: 'https://images.unsplash.com/photo-1596438459194-f275f413d6ff?q=80&w=800' }
-// ];
 
 useSeoMeta({
     title: 'Rental Mobil Magelang, Jogja, Solo, Surabaya & Bali | NafaRent',
@@ -96,31 +95,33 @@ useHead({
         {
             rel: 'canonical',
             href: 'https://nafarent.com/'
-        }
+        },
+        ...(heroImage.value ? [{
+            rel: 'preload',
+            as: 'image',
+            href: heroImage.value,
+            fetchpriority: 'high'
+        }] : [])
     ]
 });
-
 </script>
 
 <template>
     <main class="bg-[#F9F7F2] overflow-x-hidden min-h-screen">
 
-        <HomeHeroSection :data="pageData.heroSection" :heroImg="heroImage" :is-error="!!error" />
+        <HomeHeroSection :data="pageData.heroSection" :hero-img="heroImage" :is-error="!!error" />
 
-        <HomeCarSection :cars="mappedCars" :sectionData="pageData.section2" :is-error="!!error" />
+        <LazyHomeCarSection :cars="mappedCars" :section-data="pageData.section2" :is-error="!!error" />
 
+        <LazyHomeValueSection :quotes="mappedQuotes" :is-error="!!error" />
 
-        <HomeValueSection :quotes="mappedQuotes" :is-error="!!error" />
+        <LazyHomeGallerySection :images="mappedGallery" :is-error="!!error" />
 
-        <HomeGallerySection :images="mappedGallery" :is-error="!!error" />
+        <LazyHomeTestimonialSection :reviews="mappedReviews" :is-error="!!error" />
 
-        <HomeTestimonialSection :reviews="mappedReviews" :is-error="!!error" />
+        <LazyHomeFaqSection :faqs="mappedFaqs" :is-error="!!error" />
 
-        <HomeFaqSection :faqs="mappedFaqs" :is-error="!!error" />
-
-        <HomeFooterSection />
-
-        <HomeWaFloating />
+        <LazyHomeWaFloating />
 
     </main>
 </template>

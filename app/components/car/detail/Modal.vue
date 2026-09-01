@@ -23,6 +23,8 @@ const formatRupiah = (number) => {
     }).format(number);
 };
 
+const { whatsappUri } = useRentalContacts();
+
 const sendWhatsApp = () => {
     if (!selectedCity.value) {
         isCityError.value = true;
@@ -30,15 +32,17 @@ const sendWhatsApp = () => {
     }
     isCityError.value = false;
 
-    const phoneNumber = useRuntimeConfig().public.whatsappNumber; 
     let message = `Halo, saya ingin memesan unit:\n\nMobil: ${props.carName}\nKota Penjemputan: ${selectedCity.value}\n`;
     if (address.value) {
         message += `Alamat Lengkap: ${address.value}\n`;
     }
     message += `Durasi: ${props.rentalDays} Hari\nTotal Estimasi: ${formatRupiah(props.totalPrice)}`;
 
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+    if (whatsappUri.value) {
+        const delimiter = whatsappUri.value.includes('?') ? '&' : '?';
+        const whatsappUrl = `${whatsappUri.value}${delimiter}text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+    }
     emit('close');
 };
 </script>
