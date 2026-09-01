@@ -74,7 +74,7 @@ const toggleAccordion = (id) => {
                             leave-from-class="max-h-[500px] opacity-100" leave-to-class="max-h-0 opacity-0">
                             <div v-if="activeAccordion === faq.id" class="overflow-hidden">
                                 <div class="pb-10 px-2 text-black/80 leading-relaxed font-medium text-[15px] mx-auto w-full
-                                    [&_p]:mb-2 [&_p:last-child]:mb-0 [&_p]:text-justify [&_p]:break-words
+                                    [&_p]:mb-2 [&_p:last-child]:mb-0 [&_p]:text-justify [&_p]:hyphens-auto
 
                                     [&_ol]:list-decimal [&_ol]:list-outside [&_ol]:ml-4 [&_ol]:space-y-1 [&_ol]:my-3
                                     [&_ol_li::marker]:text-black [&_ol_li::marker]:font-normal

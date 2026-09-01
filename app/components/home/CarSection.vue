@@ -22,9 +22,10 @@ defineProps({
             <template v-else>
                 <div class="mb-20 text-center max-w-3xl mx-auto">
                     <h2
-                        class="font-['Cormorant_Garamond'] text-4xl font-bold md:text-5xl text-[#306658] mb-8 leading-tight">
-                        {{ sectionData?.title1 || 'Sewa Mobil untuk Berwisata' }} <br /> <span
-                            class="italic font-normal text-[#C5A059]">{{ sectionData?.title2 }}</span>
+                        class="font-['Cormorant_Garamond'] text-4xl font-bold md:text-5xl text-[#306658] mb-8">
+                        <div class="leading-[1.15]">{{ sectionData?.title1 || 'Sewa Mobil untuk Berwisata' }}</div>
+                         <div
+                            class="italic font-normal text-[#C5A059] leading-[1.2] mt-1">{{ sectionData?.title2 }}</div>
                     </h2>
                     <div class="w-16 h-[1px] bg-[#C5A059] mx-auto mb-8"></div>
                     <p class="mb-10 text-[#6A6658] leading-relaxed tracking-wide">{{ sectionData?.description }}</p>
@@ -36,7 +37,7 @@ defineProps({
                         class="group flex flex-col items-center text-center">
 
                         <div
-                            class="relative w-full aspect-[6/5] mb-8 overflow-hidden border border-[#E5E1D8] p-3 bg-[#F9F7F2] transition-shadow duration-100 group-hover:shadow-xl">
+                            class="relative w-full aspect-[6/5] mb-8 overflow-hidden border border-[#E5E1D8] p-3 bg-white transition-shadow duration-100 group-hover:shadow-xl">
                             <img
                                 :src="car.img"
                                 :alt="car.name"

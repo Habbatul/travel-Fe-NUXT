@@ -57,9 +57,9 @@ const whatsappOrderUrl = computed(() => {
                 Hero...</div>
             <template v-else>
                 <h1
-                    class="font-['Cormorant_Garamond'] text-5xl md:text-7xl font-semibold italic leading-tight text-white">
+                    class="font-['Cormorant_Garamond'] text-[2.75rem] md:text-7xl mb-2 font-semibold italic leading-[1.2] py text-white">
                     {{ data.title1 }}<br />
-                    <span class="text-[#C5A059]">{{ data.title2 }}</span>
+                    <span class="text-[#C5A059] ">{{ data.title2 }}</span>
                 </h1>
 
                 <div
