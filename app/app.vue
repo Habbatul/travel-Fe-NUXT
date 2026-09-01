@@ -80,6 +80,7 @@ const socialLinks = computed(() => {
 </script>
 
 <template>
+  <NuxtLoadingIndicator color="#C5A059" :height="5" />
   <div class="min-h-screen bg-[#F9F7F2] font-['Montserrat'] text-[#2C2C2C] selection:bg-[#E0D8C3]">
 
     <nav ref="navbarRef" :class="[
@@ -105,9 +106,11 @@ const socialLinks = computed(() => {
           <NuxtLink to="/"
             class="text-xs font-semibold uppercase tracking-[0.2em] hover:text-[#74ad9f] transition-colors border-b border-transparent hover:border-[#457569]"
             active-class="font-bold">Beranda</NuxtLink>
-          <NuxtLink to="/#informasi"
+          <NuxtLink :to="{ path: '/', hash: '#informasi' }"
             class="text-xs font-semibold uppercase tracking-[0.2em] hover:text-[#74ad9f] transition-colors border-b border-transparent hover:border-[#457569]"
-            active-class="font-bold">Informasi</NuxtLink>
+            active-class="font-bold">
+            Informasi
+          </NuxtLink>
           <NuxtLink to="/car"
             class="text-xs font-semibold uppercase tracking-[0.2em] hover:text-[#74ad9f] transition-colors border-b border-transparent hover:border-[#457569]"
             active-class="font-bold">Sewa
@@ -134,7 +137,7 @@ const socialLinks = computed(() => {
                 class="block px-6 py-5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1A3C34] hover:bg-[#F9F7F2] transition-colors"
                 active-class="font-bold">Beranda</NuxtLink>
               <div class="w-full h-[1px] bg-[#E5E1D8]/60"></div>
-              <NuxtLink to="/#informasi" @click="closeMenu"
+              <NuxtLink :to="{ path: '/', hash: '#informasi' }" @click="closeMenu"
                 class="block px-6 py-5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1A3C34] hover:bg-[#F9F7F2] transition-colors"
                 active-class="font-bold">Informasi</NuxtLink>
               <div class="w-full h-[1px] bg-[#E5E1D8]/60"></div>
@@ -183,9 +186,6 @@ const socialLinks = computed(() => {
   -ms-overflow-style: none;
 }
 
-html {
-  scroll-behavior: smooth;
-}
 
 body {
   -webkit-font-smoothing: antialiased;

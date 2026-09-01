@@ -41,6 +41,17 @@ export default defineNuxtConfig({
     name: 'NafaRent'
   },
 
+  $production: {
+    routeRules: {
+      // Halaman utama: ISR cache di edge Vercel, revalidasi setiap 1 jam (3600s)
+      '/': { isr: 3600 },
+      // Halaman katalog sewa mobil
+      '/car': { isr: 3600 },
+      // Halaman detail masing-masing unit mobil
+      '/car/**': { isr: 3600 },
+    },
+  },
+
   modules: [
     '@nuxtjs/sitemap'
   ]
