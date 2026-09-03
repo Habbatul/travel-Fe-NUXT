@@ -72,9 +72,9 @@ const toggleAccordion = (id) => {
                             leave-active-class="transition-all duration-300 ease-in-out"
                             enter-from-class="max-h-0 opacity-0" enter-to-class="max-h-[500px] opacity-100"
                             leave-from-class="max-h-[500px] opacity-100" leave-to-class="max-h-0 opacity-0">
-                            <div v-if="activeAccordion === faq.id" class="overflow-hidden">
-                                <div class="pb-10 px-2 text-black/80 leading-relaxed font-medium text-[15px] mx-auto w-full
-                                    [&_p]:mb-2 [&_p:last-child]:mb-0 [&_p]:text-justify [&_p]:hyphens-auto
+                            <div v-if="activeAccordion === faq.id" class="overflow-hidden px-1" lang="id">
+                                <div class="pb-10 px-2 text-black/80 leading-relaxed font-medium text-[14px] md:text-[15.7px] mx-auto w-full
+                                    [&_p]:mb-2 [&_p:last-child]:mb-0 [&_p]:text-justify [&_p]:hyphens-auto [&_p]:wrap-break-word
 
                                     [&_ol]:list-decimal [&_ol]:list-outside [&_ol]:ml-4 [&_ol]:space-y-1 [&_ol]:my-3
                                     [&_ol_li::marker]:text-black [&_ol_li::marker]:font-normal

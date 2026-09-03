@@ -11,17 +11,17 @@ let observer = null;
 const config = useRuntimeConfig();
 const domain = (config.public.domain || '').toString().replace(/\/+$/, '');
 
-const { data: response, pending, error } = await useFetch(`${domain}/home`, {
+const { data: response, pending, error } = await useFetch(`${domain}/home-carhero`, {
     key: 'car-home-data',
     headers: {
         accept: "application/json"
     }
 });
 
-const pageData = computed(() => response.value?.data || {});
+const heroImgUrl = computed(() => response.value?.data || {});
 
 const heroImage2 = computed(() => {
-    const image = pageData.value.heroImage2;
+    const image = heroImgUrl.value;
 
     return typeof image === "string" && image.trim()
         ? `${domain}${image.trim()}`
