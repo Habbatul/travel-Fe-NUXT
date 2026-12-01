@@ -9,7 +9,28 @@ const { data: response, pending, error } = await useFetch(`${domain}/home`, {
     }
 });
 
+const { data: addressesResponse, error: addressesError } = await useFetch(`${domain}/rental-addresses`, {
+    key: 'rental-addresses-data',
+    headers: {
+        accept: 'application/json'
+    }
+});
+
 const pageData = computed(() => response.value?.data || {});
+
+const mappedAddresses = computed(() => {
+    const raw = addressesResponse.value?.data;
+    if (!Array.isArray(raw)) return [];
+    return [...raw]
+        .sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0))
+        .map(item => ({
+            id: item.id,
+            area: item.area,
+            full_address: item.full_address || '',
+            link: item.link,
+            embed_link: item.embed_link || ''
+        }));
+});
 
 const heroImage = computed(() => {
     const raw = pageData.value?.heroImage1;
@@ -23,7 +44,7 @@ const mappedCars = computed(() => {
     return (pageData.value?.carDisplay || []).map(car => ({
         id: car.id,
         name: car.name,
-        price: new Intl.NumberFormat('id-ID').format(car.price),
+        price: car.price,
         seats: `${car.seats} Seat`,
         img: car.images && car.images.length > 0
             ? (car.images[0].startsWith('/') ? `${domain}${car.images[0]}` : car.images[0])
@@ -110,11 +131,13 @@ useHead({
 <template>
     <main class="bg-[#F9F7F2] overflow-x-hidden min-h-screen">
 
-        <HomeHeroSection :data="pageData.heroSection" :hero-img="heroImage" :is-error="!!error" />
+        <HomeHeroSection :data="pageData.heroSection" :hero-img="heroImage" :locations="pageData.locations" :is-error="!!error" />
 
         <HomeCarSection :cars="mappedCars" :section-data="pageData.section2" :is-error="!!error" />
 
-        <HomeValueSection :quotes="mappedQuotes" :is-error="!!error" />
+        <HomeValueSection :quotes="mappedQuotes" :header-quotes="pageData.headerQuotes" :is-error="!!error" />
+
+        <HomeAddressSection :addresses="mappedAddresses" :is-error="!!addressesError" />
 
         <HomeGallerySection :images="mappedGallery" :is-error="!!error" />
 

@@ -1,27 +1,28 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 
 const props = defineProps({
     isOpen: Boolean,
     carName: String,
     rentalDays: Number,
-    totalPrice: Number
+    totalPrice: [Number, String],
+    cities: {
+        type: Array,
+        default: () => []
+    }
 });
 
 const emit = defineEmits(['close']);
 
-const cities = ["Magelang", "Jogja", "Solo", "Surabaya", "Bali"];
+const cityOptions = computed(() => {
+    const valid = (props.cities || []).map(c => String(c).trim()).filter(Boolean);
+    return valid.length ? valid : ["Magelang", "Jogja", "Solo", "Surabaya", "Bali"];
+});
 const selectedCity = ref("");
 const address = ref("");
 const isCityError = ref(false);
 
-const formatRupiah = (number) => {
-    return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0
-    }).format(number);
-};
+const hasNumericTotal = computed(() => isNumericPrice(props.totalPrice));
 
 const { whatsappUri } = useRentalContacts();
 
@@ -36,7 +37,8 @@ const sendWhatsApp = () => {
     if (address.value) {
         message += `Alamat Lengkap: ${address.value}\n`;
     }
-    message += `Durasi: ${props.rentalDays} Hari\nTotal Estimasi: ${formatRupiah(props.totalPrice)}`;
+    const priceLabel = hasNumericTotal.value ? 'Total Estimasi' : 'Tarif';
+    message += `Durasi: ${props.rentalDays} Hari\n${priceLabel}: ${formatRupiahOrText(props.totalPrice)}`;
 
     if (whatsappUri.value) {
         const delimiter = whatsappUri.value.includes('?') ? '&' : '?';
@@ -72,7 +74,7 @@ const sendWhatsApp = () => {
                             <select v-model="selectedCity" @change="isCityError = false"
                                 :class="['w-full border bg-white p-3 text-[#1A3C34] text-sm font-bold focus:outline-none cursor-pointer transition-colors', isCityError ? 'border-red-500' : 'border-[#E5E1D8] focus:border-[#1A3C34]']">
                                 <option value="" disabled>- Pilih Kota -</option>
-                                <option v-for="city in cities" :key="city" :value="city">{{ city }}</option>
+                                <option v-for="city in cityOptions" :key="city" :value="city">{{ city }}</option>
                             </select>
                             <span v-if="isCityError" class="text-red-500 text-[10px] mt-1 block">Silakan pilih kota
                                 terlebih dahulu.</span>
@@ -88,9 +90,8 @@ const sendWhatsApp = () => {
 
                         <div class="bg-white p-4 border border-[#E5E1D8] text-center mt-2">
                             <span
-                                class="text-[10px] font-bold tracking-widest text-[#9A9483] uppercase block mb-1">Total
-                                Estimasi</span>
-                            <p class="text-2xl font-bold text-[#1A3C34] transition-all">{{ formatRupiah(totalPrice) }}
+                                class="text-[10px] font-bold tracking-widest text-[#9A9483] uppercase block mb-1">{{ hasNumericTotal ? 'Total Estimasi' : 'Info Tarif' }}</span>
+                            <p class="text-2xl font-bold text-[#1A3C34] transition-all">{{ formatRupiahOrText(totalPrice) }}
                             </p>
                         </div>
 

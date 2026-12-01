@@ -8,11 +8,12 @@ const carId = route.params.id;
 const apiBaseUrl = (useRuntimeConfig().public.domain || '').toString().replace(/\/+$/, '');
 
 const { data, pending, error } = await useAsyncData(`car-detail-${carId}`, async () => {
-    const [carRes, policyRes] = await Promise.all([
+    const [carRes, policyRes, locRes] = await Promise.all([
         $fetch(`${apiBaseUrl}/cars/id`, { params: { id: carId } }),
-        $fetch(`${apiBaseUrl}/policies`)
+        $fetch(`${apiBaseUrl}/policies`),
+        $fetch(`${apiBaseUrl}/home/locations`).catch(() => ({ data: [] }))
     ]);
-    return { carRes, policyRes };
+    return { carRes, policyRes, locRes };
 });
 
 const car = computed(() => {
@@ -42,6 +43,12 @@ const car = computed(() => {
 const policies = computed(() => {
     if (!data.value?.policyRes?.data) return [];
     return data.value.policyRes.data;
+});
+
+const locations = computed(() => {
+    const raw = data.value?.locRes?.data;
+    const valid = Array.isArray(raw) ? raw.map(l => String(l).trim()).filter(Boolean) : [];
+    return valid.length ? valid : ['Magelang', 'Jogja', 'Solo', 'Surabaya', 'Bali'];
 });
 
 const isScrolled = ref(false);
@@ -137,7 +144,7 @@ useHead({
                         {{ car.name }}
                     </h1>
                     <p class="text-[#9A9483] font-bold text-[11px] md:text-xs tracking-widest uppercase">
-                        Cakupan Wilayah: <span class="text-[#1A3C34]">Magelang • Jogja • Solo • Surabaya • Bali</span>
+                        Cakupan Wilayah: <span class="text-[#1A3C34]">{{ locations.join(' • ') }}</span>
                     </p>
                 </div>
 
@@ -176,7 +183,7 @@ useHead({
                         </section>
                     </div>
 
-                    <CarDetailSidebar :car="car" />
+                    <CarDetailSidebar :car="car" :locations="locations" />
                 </div>
             </div>
         </div>

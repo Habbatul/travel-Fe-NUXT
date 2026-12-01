@@ -9,8 +9,10 @@ const props = defineProps({
 });
 
 const formattedPrice = computed(() => {
-    return props.car.price ? props.car.price.toLocaleString('id-ID') : '0';
+    return formatIdrNumber(props.car.price);
 });
+
+const numericPrice = computed(() => isNumericPrice(props.car.price));
 
 const getImageUrl = computed(() => {
     if (props.car.images && props.car.images.length > 0) {
@@ -42,7 +44,7 @@ const getImageUrl = computed(() => {
                 <div class="flex justify-between items-center border-b border-[#F2F0E9] pb-2">
                     <span
                         class="text-[8px] md:text-[9px] font-bold text-[#9A9483] tracking-widest uppercase">Tarif</span>
-                    <span class="text-[10px] md:text-sm font-bold text-[#1A3C34]">IDR {{ formattedPrice }}</span>
+                    <span class="text-[10px] md:text-sm font-bold text-[#1A3C34]">{{ numericPrice ? `IDR ${formattedPrice}` : formattedPrice }}</span>
                 </div>
 
                 <p class="text-[8px] md:text-[10px] font-medium text-[#6A6658] italic leading-tight">

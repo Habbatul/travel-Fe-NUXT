@@ -5,6 +5,10 @@ const props = defineProps({
     car: {
         type: Object,
         required: true
+    },
+    locations: {
+        type: Array,
+        default: () => []
     }
 });
 
@@ -16,28 +20,26 @@ const decrementDays = () => {
     if (rentalDays.value > 1) rentalDays.value--;
 };
 
-const totalPrice = computed(() => {
-    return props.car.price * rentalDays.value;
-});
+const hasNumericPrice = computed(() => isNumericPrice(props.car?.price));
 
-const formatRupiah = (number) => {
-    return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0
-    }).format(number);
-};
+const totalPrice = computed(() => {
+    const unitPrice = parseNumericPrice(props.car?.price);
+    if (unitPrice !== null) {
+        return unitPrice * rentalDays.value;
+    }
+    return props.car?.price ? String(props.car.price).trim() : '-';
+});
 </script>
 
 <template>
    <div class="relative w-full h-full pb-0">
-       <div class="fixed bottom-0 left-0 w-full z-50 bg-white border-t border-[#E5E1D8] px-5 py-3 shadow-[0_-8px_30px_-12px_rgba(26,60,52,0.28),0_-2px_8px_-4px_rgba(0,0,0,0.08)] md:static md:sticky md:top-30 md:border md:shadow-xl md:p-8 md:w-full md:z-20 md:rounded-none">
+       <div class="fixed bottom-0 left-0 w-full z-50 bg-white border-t border-[#E5E1D8] px-5 py-3 shadow-[0_-8px_30px_-12px_rgba(26,60,52,0.28),0_-2px_8px_-4px_rgba(0,0,0,0.08)] md:static md:sticky md:top-[calc(var(--navbar-height)+1.5rem)] md:inset-auto md:bottom-auto md:left-auto md:border md:shadow-xl md:p-8 md:w-full md:z-20 md:rounded-none md:max-h-[calc(100dvh-var(--navbar-height)-3rem)] md:overflow-y-auto sidebar-scroll">
 
             <div class="hidden md:block border-b border-[#E5E1D8] pb-6 mb-6 md:mt-2">
                 <p class="text-[10px] font-bold tracking-[0.2em] text-[#9A9483] uppercase mb-2">Tarif Sewa</p>
                 <p class="text-3xl font-bold text-[#1A3C34] font-['Montserrat']">
-                    {{ formatRupiah(car.price) }}
-                    <span class="text-[10px] text-[#9A9483] font-bold tracking-widest uppercase ml-1">/ Hari</span>
+                    {{ formatRupiahOrText(car.price) }}
+                    <span v-if="hasNumericPrice" class="text-[10px] text-[#9A9483] font-bold tracking-widest uppercase ml-1">/ Hari</span>
                 </p>
             </div>
 
@@ -60,19 +62,17 @@ const formatRupiah = (number) => {
                     </div>
 
                     <div class="md:hidden text-right">
-                        <span class="text-[9px] font-bold tracking-widest text-[#9A9483] uppercase block mb-1">Total
-                            Estimasi</span>
-                        <p class="text-lg md:text-xl font-bold text-[#1A3C34]">{{ formatRupiah(totalPrice) }}</p>
+                        <span class="text-[9px] font-bold tracking-widest text-[#9A9483] uppercase block mb-1">{{ hasNumericPrice ? 'Total Estimasi' : 'Info Tarif' }}</span>
+                        <p class="text-lg md:text-xl font-bold text-[#1A3C34]">{{ formatRupiahOrText(totalPrice) }}</p>
                     </div>
                 </div>
 
                 <div class="hidden md:block bg-[#F9F7F2] p-5 border border-[#E5E1D8]/50">
                     <div class="flex justify-between items-center mb-2">
-                        <span class="text-[11px] font-bold text-[#9A9483] tracking-widest uppercase">Total
-                            Estimasi</span>
+                        <span class="text-[11px] font-bold text-[#9A9483] tracking-widest uppercase">{{ hasNumericPrice ? 'Total Estimasi' : 'Info Tarif' }}</span>
                     </div>
                     <p class="text-2xl font-bold text-[#1A3C34] text-right">
-                        {{ formatRupiah(totalPrice) }}
+                        {{ formatRupiahOrText(totalPrice) }}
                     </p>
                 </div>
             </div>
@@ -88,6 +88,23 @@ const formatRupiah = (number) => {
         </div>
 
         <CarDetailModal :isOpen="isModalOpen" @close="isModalOpen = false" :carName="car.name" :rentalDays="rentalDays"
-            :totalPrice="totalPrice" />
+            :totalPrice="totalPrice" :cities="locations" />
     </div>
 </template>
+
+<style scoped>
+.sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #E5E1D8 transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+    background: #E5E1D8;
+    border-radius: 4px;
+}
+</style>

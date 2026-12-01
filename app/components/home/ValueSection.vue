@@ -4,6 +4,10 @@ defineProps({
         type: Array,
         default: () => []
     },
+    headerQuotes: {
+        type: String,
+        default: ''
+    },
     isError: Boolean
 });
 </script>
@@ -15,12 +19,14 @@ defineProps({
                 class="text-center py-20 opacity-50 border border-dashed border-white/20">Data Nilai Perusahaan Gagal
                 Dimuat</div>
             <template v-else>
-                <div class="flex flex-col md:flex-row items-start justify-start mb-16 gap-8">
+                <div v-if="headerQuotes" class="flex flex-col md:flex-row items-start justify-start mb-16 gap-8">
                     <div class="max-w-xl text-left mb-3">
                         <span class="text-xs font-bold tracking-[0.4em] text-[#C5A059] uppercase block mb-4">Nilai
                             Kami</span>
-                        <h2 class="font-['Cormorant_Garamond'] text-4xl md:text-5xl font-bold leading-tight">Perjalanan
-                            Nyaman <br /> <span class="italic font-normal">Penuh Komitmen.</span></h2>
+                        <div
+                            class="header-quotes-html text-4xl md:text-5xl font-['Cormorant_Garamond'] leading-tight text-[#F9F7F2] "
+                            v-html="headerQuotes"
+                        ></div>
                     </div>
                 </div>
 
@@ -42,3 +48,18 @@ defineProps({
         </div>
     </section>
 </template>
+
+<style scoped>
+/* .header-quotes-html :deep(p) {
+    margin: 0 0 0.5rem;
+}
+
+.header-quotes-html :deep(p:last-child) {
+    margin-bottom: 0;
+} */
+
+.header-quotes-html :deep(em),
+.header-quotes-html :deep(i) {
+    color: #C5A059;
+}
+</style>

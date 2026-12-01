@@ -49,7 +49,7 @@ defineProps({
                         </h3>
                         <div class="space-y-1 mb-6">
                             <p class="text-[11px] font-semibold text-[#9A9483] tracking-widest uppercase">Tarif: <span
-                                    class="text-[#1A3C34]">IDR {{ car.price }} / Hari</span></p>
+                                    class="text-[#1A3C34]">{{ isNumericPrice(car.price) ? `IDR ${formatIdrNumber(car.price)} / Hari` : formatIdrNumber(car.price) }}</span></p>
                             <p class="text-[11px] font-semibold text-[#9A9483] tracking-widest uppercase">Seats: <span
                                     class="text-[#1A3C34]">{{ car.seats }}</span></p>
                             <p class="text-[10px] font-bold italic text-[#C5A059] mt-2 tracking-[0.2em]">*SUDAH TERMASUK

@@ -10,6 +10,10 @@ const props = defineProps({
         type: String,
         default: ''
     },
+    locations: {
+        type: Array,
+        default: () => []
+    },
     isError: {
         type: Boolean,
         default: false
@@ -17,6 +21,13 @@ const props = defineProps({
 })
 
 const { whatsappUri } = useRentalContacts()
+
+const locationsText = computed(() => {
+    const items = (props.locations || [])
+        .map(item => String(item).trim())
+        .filter(Boolean)
+    return items.length ? items.join(' • ') : 'Magelang • Jogja • Solo • Surabaya • Bali'
+})
 
 const heroImage = computed(() => {
     return props.heroImg?.trim() || 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2000'
@@ -65,7 +76,7 @@ const whatsappOrderUrl = computed(() => {
                     <span class="w-px h-4 bg-white/20"></span>
                     <span
                         class="text-[10px] md:text-[10.5px] tracking-[0.08em] md:tracking-[0.15em] uppercase text-white">
-                        Magelang • Jogja • Solo • Surabaya • Bali
+                        {{ locationsText }}
                     </span>
                 </div>
 
